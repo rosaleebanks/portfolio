@@ -1,175 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Research</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-/* Style the body */
-body {
-  font-family: "Mona Sans", sans-serif;
-  margin: 0;
-}
-
-/* Header/logo Title */
-.header {
-  padding: 80px;
-  text-align: center;
-  background: #0FBF3E;
-  color: white;
-}
-
-/* Increase the font size of the heading */
-.header h1 {
-  font-size: 40px;
-  font-weight: 200;
-}
-
-/* Sticky navbar - toggles between relative and fixed, depending on the scroll position. It is positioned relative until a given offset position is met in the viewport - then it "sticks" in place (like position:fixed). The sticky value is not supported in IE or Edge 15 and earlier versions. However, for these versions the navbar will inherit default position */
-.navbar {
-  overflow: hidden;
-  background-color: #333;
-  position: sticky;
-  position: -webkit-sticky;
-  top: 0;
-  padding: 0px 15%;
-}
-
-/* Style the navigation bar links */
-.navbar a {
-  float: left;
-  display: block;
-  color: white;
-  text-align: center;
-  padding: 14px 20px;
-  text-decoration: none;
-}
-
-
-/* Right-aligned link */
-.navbar a.right {
-  float: right;
-}
-
-/* Change color on hover */
-.navbar a:hover {
-  background-color: #ddd;
-  color: black;
-}
-
-/* Active/current link */
-.navbar a.active {
-  background-color: #666;
-  color: white;
-}
-
-/* Column container */
-.row {  
-  display: -ms-flexbox; /* IE10 */
-  display: flex;
-  -ms-flex-wrap: wrap; /* IE10 */
-  flex-wrap: wrap;
-}
-
-/* Create two unequal columns that sits next to each other */
-/* Sidebar/left column */
-.side {
-  -ms-flex: 30%; /* IE10 */
-  flex: 30%;
-  background-color: #f1f1f1;
-  padding: 20px;
-}
-
-/* Main column */
-.main {   
-  -ms-flex: 70%; /* IE10 */
-  flex: 70%;
-  background-color: white;
-  padding: 20px;
-}
-
-/* Fake image, just for this example */
-.fakeimg {
-  background-color: #aaa;
-  width: 100%;
-  padding: 20px;
-}
-
-/* Footer */
-.footer {
-  padding: 20px;
-  text-align: center;
-  background: #ddd;
-  font-weight: 300;
-}
-
-.footer a {
-	color: #0FBF3E;
-}
-
-/* Responsive layout - when the screen is less than 700px wide, make the two columns stack on top of each other instead of next to each other */
-@media screen and (max-width: 700px) {
-  .row {   
-    flex-direction: column;
-  }
-}
-
-/* Responsive layout - when the screen is less than 400px wide, make the navigation links stack on top of each other instead of next to each other */
-@media screen and (max-width: 400px) {
-  .navbar a {
-    float: none;
-    width: 100%;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | Rosalee Banks</title>
+  <meta name="description" content="Rosalee Banks is a PhD student in Criminal Justice at Temple University who studies crime, extremism, and harm in online spaces.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data.js" defer></script>
+  <script src="js/site.js" defer></script>
 </head>
 <body>
+<main class="wrap">
+<section class="page-title">
+  <h1>Research</h1>
+  <p>Crime, extremism, and harm in online spaces</p>
+</section>
 
-<div class="header">
-  <h1>First <span style="font-weight:800;">LastName</span></h1>
-  <p>A PhD Candidate in <strong>Digital Humanities</strong> at the <strong>University of Pennsylvania</strong></p>
+<h2>Overview</h2>
+<p>My research examines crime, extremism, and harm in online spaces. I study how people build communities around violent ideologies and illicit trade on the internet, and how those same communities talk about risk and safety. My work draws on open-source and digital data, including forum posts, messaging channels, and social media content. I pair close qualitative coding with network and computational methods.</p>
+<p>A second thread of my work is methodological: how researchers can collect and analyze online data in ways that are rigorous and ethical.</p>
+
+<h2>Current projects</h2>
+<div class="card">
+  <span class="label">Qualifying paper</span>
+  <h3>Illicit firearm sales on Telegram</h3>
+  <p>This project examines how firearms are advertised and sold through Telegram channels. I study how sellers present themselves, build trust with buyers, and operate in a semi-public messaging space. The project aims to describe how this market works and what it means for prevention and regulation.</p>
+</div>
+<div class="card">
+  <span class="label">With Dr. Paul Bleakley and Dr. Tom Smith</span>
+  <h3>Harm reduction on the Dread forum</h3>
+  <p>Dread is a discussion forum connected to darknet markets. We are qualitatively coding Dread posts to understand how users share harm-reduction information, such as drug safety advice, and how the community responds to risk.</p>
+</div>
+<div class="card">
+  <span class="label">With Dr. Jason Gravel</span>
+  <h3>Social network analysis in terrorism research</h3>
+  <p>We are conducting a systematic review of studies that use social network analysis to study terrorism and extremism. The review maps the data sources, network measures, and research questions the field relies on, and points to gaps for future work.</p>
 </div>
 
-<div class="navbar">
-  <a href="index.html">Home</a>
-  <a href="research.html" class="active">Research</a>
-  <a href="teaching.html">Teaching</a>
-  <a href="CV.pdf" class="right" target="_blank">CV</a>
+<h2>Past projects</h2>
+<div class="card">
+  <span class="label">With Dr. Steven Windisch</span>
+  <h3>The social function of white supremacist humor</h3>
+  <p>Funded by a Liberal Arts Undergraduate Research Award, I served as the sole subject expert coder for more than 700 pieces of extremist social media content. I developed a codebook with four thematic categories and presented the findings at the 2023 American Society of Criminology meeting. This work led to my co-authored chapter in <em>The Oxford Handbook on Open-Source Research in Criminology and Criminal Justice</em>.</p>
+</div>
+<div class="card">
+  <h3>Patriotic masculinity as performance</h3>
+  <p>This project examines how patriotic masculinity is performed to reinforce authority, suppress opposition, and shape national identity. I presented it at the 2025 American Society of Criminology meeting.</p>
 </div>
 
-<div class="row">
-  <div class="side">
-    <h2>Research</h2>
-    <h3>Field of Interest 1</h3>
-    <p>Some text about me in culpa qui officia deserunt mollit anim..</p>
-    <h3>Field of Interest 2</h3>
-    <p>Lorem ipsum dolor sit ame.</p>
-    <h3>Field of Interest 3</h3>
-    <p>Lorem ipsum dolor sit ame.</p>
-  </div>
-
-  <div class="main">
-    <h2>Publications</h2>
-    <h3>Date. "Title." <em>Publication.</em></h3>
-    <img src="" alt="" width="100px">
-    <p>Some text..</p>
-    <p>Sunt in culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
-    <br>
-  </div>
-</div>
-
-<div class="footer">
-  <p>Get in touch at <a href="">LinkedIn</a> | <a href="">Bluesky</a> | <a href="mailto:">Email</a></p>
-</div>
-
+<h2>Methods and skills</h2>
+<ul class="tags">
+  <li>Open-source and digital data collection</li>
+  <li>Virtual ethnography</li>
+  <li>Qualitative coding (Atlas.ti)</li>
+  <li>Text analysis in Python</li>
+  <li>Stata, R, and SPSS</li>
+  <li>Qualtrics and Network Canvas</li>
+</ul>
+</main>
 </body>
 </html>
