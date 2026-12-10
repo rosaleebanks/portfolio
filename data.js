@@ -14,6 +14,13 @@
 
 const SITE = {
 
+  /* ---------- Home page photos ----------
+     Upload photos to the images folder, then add a line here:
+     { src: "images/your-photo.jpg", caption: "a short caption" },
+     The Snapshots section appears once there is at least one photo. */
+  photos: [
+  ],
+
   /* ---------- News (Home page shows the first 4) ---------- */
   news: [
     {

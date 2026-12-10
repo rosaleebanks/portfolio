@@ -3,46 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rosalee Banks | PhD Student in Criminal Justice</title>
-  <meta name="description" content="Rosalee Banks is a PhD student in Criminal Justice at Temple University who studies crime, extremism, and harm in online spaces.">
+  <title>Rosalee Banks</title>
+  <meta name="description" content="Rosalee Banks is a PhD student in Criminal Justice at Temple University, a first-generation college student, a teacher, and a creative.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="data.js" defer></script>
   <script src="js/site.js" defer></script>
 </head>
 <body>
-<main class="wrap">
-<section class="hero">
-  <img src="images/rosalee.jpg" alt="Portrait of Rosalee Banks">
-  <div>
-    <h1>Rosalee Banks, M.A.</h1>
-    <p class="role">PhD Student in Criminal Justice, Temple University</p>
-    <p class="theme">I study crime, extremism, and harm in online spaces.</p>
-    <p class="links">
-      <a href="cv.html">CV</a>
-      <a href="mailto:Rosalee.Banks@temple.edu">Email</a>
-      <a href="https://www.linkedin.com/in/rosaleebanks/" target="_blank" rel="noopener">LinkedIn</a>
-    </p>
+
+<!-- ===== Top section: hello + photo ===== -->
+<section class="home-hero">
+  <span class="sparkle" style="top:12%;left:6%;font-size:28px">&#10022;</span>
+  <span class="sparkle p" style="top:70%;left:3%;font-size:18px;animation-delay:.8s">&#10022;</span>
+  <span class="sparkle g" style="top:20%;left:48%;font-size:16px;animation-delay:1.6s">&#10022;</span>
+  <span class="sparkle" style="top:82%;left:44%;font-size:22px;animation-delay:2.2s">&#10022;</span>
+  <span class="sparkle p" style="top:8%;right:8%;font-size:24px;animation-delay:1.1s">&#10022;</span>
+  <span class="sparkle g" style="top:60%;right:4%;font-size:20px;animation-delay:.4s">&#10022;</span>
+
+  <div class="wrap">
+    <div>
+      <p class="hello script">hi, I'm</p>
+      <h1>Rosalee Banks</h1>
+      <p class="lede">Researcher, teacher, community builder, and creative. I'm a PhD student at Temple University who loves bringing people and ideas together.</p>
+      <ul class="roles">
+        <li>PhD student, Criminal Justice</li>
+        <li>First-gen college student</li>
+        <li>Instructor</li>
+        <li>Artist and content creator</li>
+      </ul>
+      <div class="btn-row">
+        <a class="button" href="research.html">See my research</a>
+        <a class="button ghost" href="mailto:Rosalee.Banks@temple.edu">Say hello</a>
+      </div>
+    </div>
+    <figure class="polaroid">
+      <img src="images/rosalee.jpg" alt="Portrait of Rosalee Banks">
+      <figcaption>that's me &#10022;</figcaption>
+    </figure>
   </div>
 </section>
 
-<h2>About me</h2>
-<p>I am a second-year PhD student in Criminal Justice at Temple University, where I work with my advisor, Dr. Jason Gravel. My research looks at how people use the internet to organize around violent ideas and illicit trade, and how researchers can study those spaces using open-source digital data.</p>
-<p>I am a first-generation college student. I started at Montgomery County Community College, then earned my B.A. (summa cum laude) and M.A. in Criminal Justice at Temple. That path shapes how I teach and mentor. I want every student to know that research and graduate school are open to them.</p>
-<p>Outside of research, I teach criminal justice statistics, lead the Criminal Justice Graduate Student Association, and curate speakers for TEDxTempleUniversity.</p>
+<main class="wrap">
 
-<h2>Research interests</h2>
-<ul class="tags">
-  <li>Online radicalization and extremism</li>
-  <li>Illicit online markets, including darknet markets and Telegram</li>
-  <li>Harm reduction in online drug communities</li>
-  <li>Open-source and digital data methods</li>
-</ul>
+  <!-- ===== About me ===== -->
+  <h2><span class="spark">&#10022;</span>A little about me</h2>
+  <div class="about-grid">
+    <div>
+      <p>I'm a second-year PhD student in Criminal Justice at Temple University. I'm also a first-generation college student. I started at Montgomery County Community College and found my way to research, teaching, and a community I love at Temple.</p>
+      <p>In my research, I study how crime and extremism show up online. But that is only one part of who I am. I'm an artist and a content creator. I've taught art to middle schoolers, designed campaign branding, and made Instagram reels for Temple organizations.</p>
+      <p>Most of all, I love bringing people together. That might mean curating speakers for TEDx, leading a graduate student association, running a bake sale, or planning a department trip to a Flyers game.</p>
+    </div>
+    <div class="note-card script">
+      a few things about me:
+      <ul>
+        <li>first-gen and proud</li>
+        <li>community college to PhD</li>
+        <li>art + design lover</li>
+        <li>always planning the next event</li>
+        <li>Philly is my home base</li>
+      </ul>
+    </div>
+  </div>
 
-<h2>News</h2>
-<ul class="news" id="news" data-limit="4"></ul>
+  <!-- ===== What I do ===== -->
+  <h2><span class="spark">&#10022;</span>What I do</h2>
+  <div class="tiles">
+    <a class="tile" href="research.html">
+      <div class="icon">&#128269;</div>
+      <h3>Research</h3>
+      <p>Crime, extremism, and harm in online spaces.</p>
+      <span class="go">Explore &rarr;</span>
+    </a>
+    <a class="tile" href="teaching.html">
+      <div class="icon">&#127891;</div>
+      <h3>Teaching</h3>
+      <p>Statistics and Justice in America, taught with structure and warmth.</p>
+      <span class="go">Explore &rarr;</span>
+    </a>
+    <a class="tile" href="service.html">
+      <div class="icon">&#129309;</div>
+      <h3>Community</h3>
+      <p>Graduate student association, honor society, and TEDxTempleUniversity.</p>
+      <span class="go">Explore &rarr;</span>
+    </a>
+    <a class="tile" href="publications.html">
+      <div class="icon">&#10024;</div>
+      <h3>Writing and talks</h3>
+      <p>Publications, conference talks, and features in Campus Philly.</p>
+      <span class="go">Explore &rarr;</span>
+    </a>
+  </div>
+
+  <!-- ===== Photos (fill the list in data.js) ===== -->
+  <section id="gallery-section" hidden>
+    <h2><span class="spark">&#10022;</span>Snapshots</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- ===== News ===== -->
+  <h2><span class="spark">&#10022;</span>What's new</h2>
+  <ul class="news" id="news" data-limit="4"></ul>
+
 </main>
 </body>
 </html>

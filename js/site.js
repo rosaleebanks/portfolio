@@ -76,6 +76,14 @@ function buildChrome() {
 
 /* ---------- Lists from data.js ---------- */
 function buildLists() {
+  const gallery = document.getElementById("gallery");
+  if (gallery && SITE.photos && SITE.photos.length) {
+    gallery.innerHTML = SITE.photos.map(ph =>
+      `<figure><img src="${ph.src}" alt="${fmt(ph.caption)}" loading="lazy"><figcaption>${fmt(ph.caption)}</figcaption></figure>`
+    ).join("");
+    document.getElementById("gallery-section").hidden = false;
+  }
+
   const homeNews = document.getElementById("news");
   if (homeNews) {
     const limit = Number(homeNews.dataset.limit || SITE.news.length);
