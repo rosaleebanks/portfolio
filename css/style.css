@@ -295,3 +295,5 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
 .detail-hero img { width: 100%; border-radius: 14px; box-shadow: 0 12px 30px rgba(74,40,120,.18); }
 .back { display: inline-block; margin-top: 28px; font-weight: 600; }
 @media (max-width: 760px) { .detail-hero { grid-template-columns: 1fr; } }
+.detail-hero .meta { color: var(--muted); font-size: .95rem; margin-top: 0; }
+.detail-hero + .detail-hero { margin-top: 8px; }

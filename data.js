@@ -54,6 +54,13 @@ const SITE = {
       image: "images/news/graduation.jpg",
       alt: "Rosalee Banks at her 2021 community college graduation, holding her cap",
       link: "https://campusphilly.org/2026/01/29/community-college-simplified-a-quick-guide-for-students/"
+    },
+    {
+      when: "Spring 2023",
+      title: "Undergraduate honors: LAURA Scholar and Criminal Justice Excellence Award",
+      image: "images/news/undergrad-awards.jpg",
+      alt: "Rosalee Banks holding her Criminal Justice Excellence Award certificate",
+      link: "awards-2023.html"
     }
   ],
 
