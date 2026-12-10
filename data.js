@@ -72,6 +72,60 @@ const SITE = {
     }
   ],
 
+  /* ---------- Content I've made (Content Creation page) ----------
+     Add a new piece at the top. link can be a reel, post, or page.
+     Leave link empty ("") if there is nothing to link to yet. */
+  creations: [
+    {
+      title: "Halloween Bake Sale reel",
+      where: "@temple_cj, Temple Criminal Justice",
+      year: "2026",
+      type: "Instagram reel",
+      text: "A reel for the department's Instagram promoting the graduate student association's Halloween bake sale.",
+      link: "https://www.instagram.com/temple_cj/"
+    },
+    {
+      title: "\"Day in My Life\" reel",
+      where: "@tedxtempleuniversity",
+      year: "2026",
+      type: "Instagram reel",
+      text: "A trend-based reel to build excitement for the TEDxTempleUniversity event.",
+      link: "https://www.instagram.com/tedxtempleuniversity/"
+    },
+    {
+      title: "Honor society reels",
+      where: "@tucjhs, Temple Criminal Justice Honors Society",
+      year: "2025 to present",
+      type: "Instagram reels",
+      text: "Ongoing reels for Temple's criminal justice honor society, from events to member spotlights.",
+      link: "https://www.instagram.com/tucjhs/"
+    },
+    {
+      title: "Division of Qualitative Research Newsletter",
+      where: "American Society of Criminology",
+      year: "Issues 1 and 2",
+      type: "Newsletter",
+      text: "As lead editor, I led the editing and production of the division's first two newsletter issues.",
+      link: ""
+    },
+    {
+      title: "\"Day in the Life\" reel",
+      where: "@usli_collegehelp, USLI College Help Program",
+      year: "2023",
+      type: "Instagram reel and posts",
+      text: "A reel, story, and grid posts made as a member of the Student Ambassador Committee.",
+      link: ""
+    },
+    {
+      title: "EmpowerOwls and TempleUnited campaigns",
+      where: "@empowerowls, Temple Student Government",
+      year: "2022 to 2023",
+      type: "Branding and social media",
+      text: "I built the EmpowerOwls Instagram and the TempleUnited brand identity, including videos, photos, and print materials. EmpowerOwls won with over 69% of the student vote.",
+      link: "https://www.instagram.com/empowerowls/"
+    }
+  ],
+
   /* ---------- Publications ---------- */
   publications: [
     {

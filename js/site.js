@@ -11,6 +11,7 @@ const PAGES = [
   ["teaching.html", "Teaching"],
   ["service.html", "Service"],
   ["guest-lectures.html", "Guest Lectures"],
+  ["content.html", "Content"],
   ["cv.html", "CV"]
 ];
 
@@ -158,6 +159,18 @@ function buildLists() {
       <p>${fmt(c.text)}</p>
     </div>`
   ).join(""));
+
+  fill("creations", (SITE.creations || []).map(c => {
+    const inner = `
+      <span class="label">${fmt(c.type)} &middot; ${fmt(c.year)}</span>
+      <h3>${fmt(c.title)}</h3>
+      <p class="meta">${fmt(c.where)}</p>
+      <p>${fmt(c.text)}</p>
+      ${c.link ? '<span class="go">See it &rarr;</span>' : ""}`;
+    return c.link
+      ? `<a class="tile create-card" href="${c.link}" target="_blank" rel="noopener">${inner}</a>`
+      : `<div class="tile create-card">${inner}</div>`;
+  }).join(""));
 
   fill("ta-courses", SITE.taCourses.map(c => `<li>${fmt(c)}</li>`).join(""));
 }
