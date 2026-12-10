@@ -110,11 +110,11 @@ const SITE = {
     },
     {
       title: "\"Day in the Life\" reel",
-      where: "@usli_collegehelp, USLI College Help Program",
+      where: "@uslistudentprogram, USLI Student Program",
       year: "2023",
       type: "Instagram reel and posts",
       text: "A reel, story, and grid posts made as a member of the Student Ambassador Committee.",
-      link: ""
+      link: "https://www.instagram.com/uslistudentprogram/"
     },
     {
       title: "EmpowerOwls and TempleUnited campaigns",
