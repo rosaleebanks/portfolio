@@ -51,8 +51,8 @@ const SITE = {
     {
       when: "January 2026",
       title: "Community college, simplified: my quick guide in Campus Philly",
-      image: "https://campusphilly.org/wp-content/uploads/2026/01/element5-digital-jCIMcOpFHig-unsplash-scaled.jpg",
-      alt: "Students studying together, from the Campus Philly article",
+      image: "images/news/graduation.jpg",
+      alt: "Rosalee Banks at her 2021 community college graduation, holding her cap",
       link: "https://campusphilly.org/2026/01/29/community-college-simplified-a-quick-guide-for-students/"
     }
   ],
