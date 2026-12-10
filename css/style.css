@@ -297,3 +297,21 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
 @media (max-width: 760px) { .detail-hero { grid-template-columns: 1fr; } }
 .detail-hero .meta { color: var(--muted); font-size: .95rem; margin-top: 0; }
 .detail-hero + .detail-hero { margin-top: 8px; }
+
+/* Name as script wordart */
+.home-hero h1.wordart {
+  font-family: "Pacifico", "Brush Script MT", cursive;
+  font-weight: 400; font-size: 4rem; line-height: 1.25; letter-spacing: 0;
+  margin: 0 0 .8rem; padding: 0 .1em .1em 0;
+  background: linear-gradient(100deg, #6a3fa0 0%, #a05cd6 40%, #d96aa7 75%, #f09ac4 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(3px 3px 0 #ffffff) drop-shadow(5px 6px 0 rgba(106, 63, 160, .25));
+  transform: rotate(-3deg); transform-origin: left center; display: inline-block;
+}
+@media (max-width: 760px) {
+  .home-hero h1.wordart { font-size: 2.9rem; transform-origin: center; }
+}
+@media (max-width: 760px) {
+  .home-hero .sparkle:nth-of-type(5), .home-hero .sparkle:nth-of-type(3) { display: none; }
+}
