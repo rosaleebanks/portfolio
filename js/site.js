@@ -10,6 +10,7 @@ const PAGES = [
   ["publications.html", "Publications"],
   ["teaching.html", "Teaching"],
   ["service.html", "Service"],
+  ["guest-lectures.html", "Guest Lectures"],
   ["cv.html", "CV"]
 ];
 

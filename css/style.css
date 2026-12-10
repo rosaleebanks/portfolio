@@ -330,3 +330,42 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
   .style-icons { grid-template-columns: repeat(3, 1fr); }
   .style-icons span:first-child { grid-column: auto; font-size: 2.6rem; }
 }
+
+/* Guest lectures page */
+.lecture-intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; align-items: start; margin-top: 12px; }
+.lecture-title { border: 0; margin-top: 0; font-size: 1.7rem; color: var(--accent); }
+.lecture-facts { list-style: none; padding: 20px 24px; margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.lecture-facts li { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.lecture-facts li:last-child { border-bottom: 0; }
+.lecture-facts strong { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+
+.slide-strip { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.slide { margin: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 18px rgba(74,40,120,.15); background: #fff; }
+.slide img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.slide.locked img { filter: blur(6px) saturate(.8); transform: scale(1.08); }
+.lock-overlay {
+  position: absolute; left: 0; right: 0; bottom: 0; height: calc(50% - 8px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(180deg, rgba(252,250,255,.25), rgba(241,233,251,.85));
+  border-radius: 10px;
+}
+.lock-overlay .lock-icon { font-size: 2.2rem; }
+.lock-overlay p { font-size: 1.7rem; color: #4a3a63; margin: .2rem 0 .8rem; }
+
+.steps { padding-left: 1.3rem; }
+.steps li { margin-bottom: .6rem; }
+
+.book-card {
+  margin-top: 48px; text-align: center; padding: 36px 28px; border-radius: 20px;
+  background: linear-gradient(135deg, #6a3fa0, #b45fa8); color: #fff;
+}
+.book-card h2 { border: 0; margin: 0 0 .4rem; color: #fff; }
+.book-card .button { background: #fff; color: var(--accent); margin-top: .6rem; }
+
+@media (max-width: 760px) {
+  .lecture-intro { grid-template-columns: 1fr; }
+  .slide-strip { grid-template-columns: 1fr 1fr; }
+  .slide-strip .slide:nth-child(3) { display: none; }
+  .lock-overlay { height: calc(50% - 8px); }
+  .lock-overlay p { font-size: 1.3rem; }
+}
