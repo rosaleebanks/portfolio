@@ -25,7 +25,7 @@ const SITE = {
      Paste your shop web address between the quotes.
      A button only shows when it has a link. */
   shops: [
-    { name: "Depop", link: "" },
+    { name: "Depop", link: "https://www.depop.com/rosaleeshops/" },
     { name: "Mercari", link: "" }
   ],
 
