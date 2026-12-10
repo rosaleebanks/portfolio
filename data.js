@@ -105,8 +105,8 @@ const SITE = {
       where: "American Society of Criminology",
       year: "Issues 1 and 2",
       type: "Newsletter",
-      text: "I co-launched the newsletter and, as Lead Editor, led a team from four universities through its first two issues. Read both issues on LinkedIn.",
-      link: "https://www.linkedin.com/feed/update/urn:li:activity:7525687536564957185/"
+      text: "I co-launched the newsletter and, as Lead Editor, led a team from four universities through its first two issues. Read both issues here.",
+      link: "files/DQR_Newsletter_Issues_1_and_2.pdf"
     },
     {
       title: "\"Day in the Life\" reel",
