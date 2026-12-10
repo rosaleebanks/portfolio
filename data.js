@@ -26,7 +26,7 @@ const SITE = {
      A button only shows when it has a link. */
   shops: [
     { name: "Depop", link: "https://www.depop.com/rosaleeshops/" },
-    { name: "Mercari", link: "" }
+    { name: "Mercari", link: "https://www.mercari.com/u/rosaleeshops/" }
   ],
 
   /* ---------- News carousel on the Home page ----------
