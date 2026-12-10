@@ -29,7 +29,21 @@ Edit **`data.js`**. It holds every list on the site. Each item looks like this:
 5. Put `*asterisks*` around words you want in italics.
 6. Leave `link: ""` empty if there is no web address yet.
 
-The Home page shows the 4 newest news items.
+### Add a news card to the Home page carousel
+
+In `data.js`, copy a card in the `news` list and paste it at the top:
+
+```js
+{
+  when: "March 2027",
+  title: "Presented at ACJS",
+  image: "images/news/acjs.jpg",
+  alt: "Rosalee presenting at ACJS",
+  link: "https://example.com/article"
+},
+```
+
+Upload the picture to `images/news` first. For `link`, use a full web address for an outside article, or a page name like `award-taylor.html` for a page on your site. To make a new page about something, copy `award-taylor.html`, rename it, and change the words.
 
 ### Update your CV
 

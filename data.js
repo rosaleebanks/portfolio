@@ -21,23 +21,39 @@ const SITE = {
   photos: [
   ],
 
-  /* ---------- News (Home page shows the first 4) ---------- */
+  /* ---------- News carousel on the Home page ----------
+     Each news item is a clickable picture card.
+     image: a picture in the images folder, or a full web address
+     link:  where the card goes (a page on this site, or a full web address)
+     Newest first. */
   news: [
     {
-      when: "Spring 2027",
-      text: "I will teach CJ 0852 Justice in America as instructor of record."
+      when: "December 2026",
+      title: "I won the Ralph B. Taylor Good Citizenship Award",
+      image: "images/news/taylor-award.jpg",
+      alt: "Rosalee Banks holding her award certificate with a fellow award winner",
+      link: "award-taylor.html"
     },
     {
-      when: "2026",
-      text: "I received the Ralph B. Taylor Good Citizenship Award from Temple's Department of Criminal Justice."
+      when: "November 2026",
+      title: "Featured in Campus Philly's First-Gen Journal",
+      image: "https://campusphilly.org/wp-content/uploads/2026/11/IMG_8945.jpeg",
+      alt: "Photo from Campus Philly's First-Gen Journal entry on Rosalee Banks",
+      link: "https://campusphilly.org/2026/11/09/first-gen-journal-entry-rosalee-banks/"
     },
     {
       when: "In press",
-      text: "My co-authored chapter on virtual ethnography will appear in *The Oxford Handbook on Open-Source Research in Criminology and Criminal Justice*."
+      title: "Article accepted: Oxford Handbook chapter on virtual ethnography",
+      image: "images/news/article-accepted.svg",
+      alt: "Illustration of an article with an Accepted stamp",
+      link: "pub-oxford-handbook.html"
     },
     {
-      when: "Nov 2026",
-      text: "Campus Philly featured me in its First-Gen Journal series."
+      when: "January 2026",
+      title: "Community college, simplified: my quick guide in Campus Philly",
+      image: "https://campusphilly.org/wp-content/uploads/2026/01/element5-digital-jCIMcOpFHig-unsplash-scaled.jpg",
+      alt: "Students studying together, from the Campus Philly article",
+      link: "https://campusphilly.org/2026/01/29/community-college-simplified-a-quick-guide-for-students/"
     }
   ],
 
@@ -48,7 +64,7 @@ const SITE = {
       year: "in press",
       title: "A virtual ethnographic approach to open-source data",
       venue: "In J. Freilich, E. Greene-Colozzi, & S. Chermak (Eds.), *The Oxford Handbook on Open-Source Research in Criminology and Criminal Justice*. Oxford University Press.",
-      link: ""   /* paste a web address here when one exists */
+      link: "pub-oxford-handbook.html"   /* paste a web address here when one exists */
     }
   ],
 
@@ -72,8 +88,8 @@ const SITE = {
 
   /* ---------- Media ---------- */
   media: [
-    { outlet: "Campus Philly", date: "2026, November 9", title: "First-Gen Journal Entry: Rosalee Banks", link: "" },
-    { outlet: "Campus Philly", date: "2026, January 29", title: "Community college, simplified: A quick guide for students", link: "" },
+    { outlet: "Campus Philly", date: "2026, November 9", title: "First-Gen Journal Entry: Rosalee Banks", link: "https://campusphilly.org/2026/11/09/first-gen-journal-entry-rosalee-banks/" },
+    { outlet: "Campus Philly", date: "2026, January 29", title: "Community college, simplified: A quick guide for students", link: "https://campusphilly.org/2026/01/29/community-college-simplified-a-quick-guide-for-students/" },
     { outlet: "The Temple News", date: "2022, February 22", title: "Temple University Parliament discusses their second semester resolutions", link: "" },
     { outlet: "The Temple News", date: "2021, October 12", title: "Temple Parliament adds members, works on new resolutions", link: "" }
   ],

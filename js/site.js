@@ -26,7 +26,8 @@ function fmt(s) {
   return safe.replace(/\*(.+?)\*/g, "<em>$1</em>");
 }
 function maybeLink(text, link) {
-  return link ? `<a href="${link}" target="_blank" rel="noopener">${text}</a>` : text;
+  if (!link) return text;
+  return /^https?:/.test(link) ? `<a href="${link}" target="_blank" rel="noopener">${text}</a>` : `<a href="${link}">${text}</a>`;
 }
 function fill(id, html) {
   const el = document.getElementById(id);
@@ -74,6 +75,47 @@ function buildChrome() {
   document.body.append(footer);
 }
 
+/* ---------- News carousel ---------- */
+function isExternal(url) { return /^https?:\/\//.test(url); }
+
+function buildCarousel() {
+  const box = document.getElementById("news-carousel");
+  if (!box) return;
+  const track = box.querySelector(".carousel-track");
+  const dots = box.querySelector(".carousel-dots");
+  track.innerHTML = SITE.news.map(n => {
+    const ext = isExternal(n.link) ? ' target="_blank" rel="noopener"' : "";
+    return `<a class="news-card" href="${n.link}"${ext}>
+      <div class="news-img"><img src="${n.image}" alt="${fmt(n.alt || n.title)}" loading="lazy"></div>
+      <div class="news-body">
+        <span class="label">${fmt(n.when)}</span>
+        <h3>${fmt(n.title)}</h3>
+        <span class="go">${isExternal(n.link) ? "Read the article" : "Learn more"} &rarr;</span>
+      </div>
+    </a>`;
+  }).join("");
+  const cards = [...track.children];
+  dots.innerHTML = cards.map((_, i) =>
+    `<button aria-label="Go to news item ${i + 1}"></button>`).join("");
+  const dotBtns = [...dots.children];
+
+  const step = () => cards[0].getBoundingClientRect().width + 24;
+  box.querySelector(".prev").addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  box.querySelector(".next").addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  dotBtns.forEach((b, i) => b.addEventListener("click", () =>
+    track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: "smooth" })));
+
+  const update = () => {
+    const i = Math.round(track.scrollLeft / step());
+    dotBtns.forEach((b, j) => b.classList.toggle("on", j === i));
+    box.querySelector(".prev").disabled = track.scrollLeft < 5;
+    box.querySelector(".next").disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 5;
+  };
+  track.addEventListener("scroll", () => requestAnimationFrame(update));
+  window.addEventListener("resize", update);
+  update();
+}
+
 /* ---------- Lists from data.js ---------- */
 function buildLists() {
   const gallery = document.getElementById("gallery");
@@ -84,13 +126,7 @@ function buildLists() {
     document.getElementById("gallery-section").hidden = false;
   }
 
-  const homeNews = document.getElementById("news");
-  if (homeNews) {
-    const limit = Number(homeNews.dataset.limit || SITE.news.length);
-    homeNews.innerHTML = SITE.news.slice(0, limit).map(n =>
-      `<li><span class="when">${fmt(n.when)}</span><span>${fmt(n.text)}</span></li>`
-    ).join("");
-  }
+  buildCarousel();
 
   fill("publications", SITE.publications.map(p =>
     `<li>${fmt(p.authors).replace("Banks, R.", "<strong>Banks, R.</strong>")} (${fmt(p.year)}).

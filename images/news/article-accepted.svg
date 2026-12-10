@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Article accepted">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe3fb"/>
+      <stop offset="1" stop-color="#fbe4f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- sparkles -->
+  <g fill="#d96aa7">
+    <path d="M110 110 l10 26 26 10 -26 10 -10 26 -10 -26 -26 -10 26 -10z"/>
+    <path d="M690 420 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8z"/>
+  </g>
+  <g fill="#9a72d6">
+    <path d="M660 120 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7z"/>
+    <path d="M150 440 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/>
+  </g>
+  <!-- paper -->
+  <g transform="rotate(-4 400 290)">
+    <rect x="270" y="110" width="260" height="330" rx="14" fill="#fff" stroke="#6a3fa0" stroke-width="6"/>
+    <rect x="300" y="150" width="200" height="16" rx="8" fill="#6a3fa0"/>
+    <rect x="300" y="190" width="120" height="10" rx="5" fill="#cbb5ea"/>
+    <rect x="430" y="190" width="70" height="60" rx="6" fill="#e9defa"/>
+    <rect x="300" y="212" width="110" height="10" rx="5" fill="#cbb5ea"/>
+    <rect x="300" y="234" width="120" height="10" rx="5" fill="#cbb5ea"/>
+    <rect x="300" y="266" width="200" height="10" rx="5" fill="#cbb5ea"/>
+    <rect x="300" y="288" width="200" height="10" rx="5" fill="#cbb5ea"/>
+    <rect x="300" y="310" width="160" height="10" rx="5" fill="#cbb5ea"/>
+    <rect x="300" y="342" width="200" height="10" rx="5" fill="#cbb5ea"/>
+    <rect x="300" y="364" width="130" height="10" rx="5" fill="#cbb5ea"/>
+  </g>
+  <!-- stamp -->
+  <g transform="rotate(-12 520 380)">
+    <rect x="410" y="345" width="230" height="72" rx="10" fill="none" stroke="#d96aa7" stroke-width="6"/>
+    <text x="525" y="394" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#d96aa7" letter-spacing="3">ACCEPTED</text>
+  </g>
+  <text x="400" y="530" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#3b2a57">Article accepted</text>
+</svg>
