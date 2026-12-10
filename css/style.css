@@ -315,3 +315,18 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
 @media (max-width: 760px) {
   .home-hero .sparkle:nth-of-type(5), .home-hero .sparkle:nth-of-type(3) { display: none; }
 }
+
+/* Style and second-hand section */
+.style-card {
+  display: grid; grid-template-columns: 150px 1fr; gap: 28px; align-items: center;
+  background: linear-gradient(135deg, #f7efff, #fdeef6); border: 1px solid #e6d6f6;
+  border-radius: 20px; padding: 28px 32px; position: relative;
+}
+.style-icons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 2.6rem; text-align: center; }
+.style-icons span:first-child { grid-column: span 2; font-size: 3.4rem; }
+.style-card p:first-child { margin-top: 0; }
+@media (max-width: 760px) {
+  .style-card { grid-template-columns: 1fr; text-align: center; padding: 24px; }
+  .style-icons { grid-template-columns: repeat(3, 1fr); }
+  .style-icons span:first-child { grid-column: auto; font-size: 2.6rem; }
+}

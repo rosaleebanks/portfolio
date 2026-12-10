@@ -21,6 +21,14 @@ const SITE = {
   photos: [
   ],
 
+  /* ---------- My shops (Home page "Style" section) ----------
+     Paste your shop web address between the quotes.
+     A button only shows when it has a link. */
+  shops: [
+    { name: "Depop", link: "" },
+    { name: "Mercari", link: "" }
+  ],
+
   /* ---------- News carousel on the Home page ----------
      Each news item is a clickable picture card.
      image: a picture in the images folder, or a full web address

@@ -128,6 +128,13 @@ function buildLists() {
 
   buildCarousel();
 
+  const shops = document.getElementById("shop-links");
+  if (shops && SITE.shops) {
+    shops.innerHTML = SITE.shops.filter(x => x.link).map(x =>
+      `<a class="button" href="${x.link}" target="_blank" rel="noopener">Shop my ${fmt(x.name)} &#10022;</a>`
+    ).join("");
+  }
+
   fill("publications", SITE.publications.map(p =>
     `<li>${fmt(p.authors).replace("Banks, R.", "<strong>Banks, R.</strong>")} (${fmt(p.year)}).
       ${maybeLink(fmt(p.title), p.link)}. ${fmt(p.venue)}</li>`
