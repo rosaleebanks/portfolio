@@ -57,6 +57,13 @@ const SITE = {
       link: "pub-oxford-handbook.html"
     },
     {
+      when: "March 2026",
+      title: "Took over Temple University's Instagram stories (130K+ followers) for Owls on the Hill",
+      image: "images/takeover/06-hooter.jpg",
+      alt: "Hooter the Owl at the Pennsylvania Capitol in Harrisburg",
+      link: "takeover.html"
+    },
+    {
       when: "January 2026",
       title: "Community college, simplified: my quick guide in Campus Philly",
       image: "images/news/graduation.jpg",
@@ -194,7 +201,7 @@ const SITE = {
       name: "Justice in America",
       term: "Spring 2027",
       format: "In person",
-      text: "A general education course for about 40 undergraduate students. I developed all of my own course materials, including lectures, quizzes, a midterm, and a cumulative final exam."
+      text: "A general education course for about 40 undergraduate students. I am developing all of my own course materials, including lectures, quizzes, a midterm, and a cumulative final exam."
     },
     {
       code: "CJ 2602",
@@ -212,7 +219,9 @@ const SITE = {
     "CJ 2401 Nature of Crime",
     "CJ 2501 Introduction to Criminal Law",
     "CJ 2602 Criminal Justice Statistics",
+    "CJ 3000 Special Topics: Psychology and the Courts",
     "CJ 3201 The American Jury System",
-    "CJ 3402 Street-Level Criminology"
+    "CJ 3402 Street-Level Criminology",
+    "CJ 4097 Capstone: Psychology, Crime, and Rehabilitation"
   ]
 };
