@@ -51,9 +51,9 @@ const SITE = {
     },
     {
       when: "In press",
-      title: "Article accepted: Oxford Handbook chapter on virtual ethnography",
-      image: "images/news/article-accepted.svg",
-      alt: "Illustration of an article with an Accepted stamp",
+      title: "Chapter accepted: Oxford Handbook, on virtual ethnography",
+      image: "images/news/chapter-accepted.svg",
+      alt: "Illustration of a book chapter with an Accepted stamp",
       link: "pub-oxford-handbook.html"
     },
     {
