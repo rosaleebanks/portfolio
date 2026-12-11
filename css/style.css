@@ -475,7 +475,6 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
 .story-viewer::before { top: 0; height: 12%; background: linear-gradient(#000 0, #000 66%, transparent); }
 .story-viewer::after { bottom: 0; height: 9%; background: linear-gradient(transparent, rgba(0,0,0,.55)); transition: height .2s; }
 .story-viewer.has-caption::after { height: 16%; background: linear-gradient(transparent, rgba(0,0,0,.75) 55%); }
-.story-viewer.cover-bottom::after { height: 18%; background: linear-gradient(transparent, #000 13%, #000); }
 .story-bars { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; z-index: 3; }
 .story-bars span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.35); overflow: hidden; }
 .story-bars i { display: block; height: 100%; width: 0; background: #fff; }
