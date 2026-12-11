@@ -67,7 +67,7 @@ Open `js/site.js`. Contact links are in `CONTACT` near the top, and the menu is 
 
 ### Change colors
 
-Open `css/style.css`. The colors are listed at the top. For example, `--accent` is the deep red used for links and highlights.
+Open `css/style.css`. The colors are listed at the top. For example, `--accent` is the purple used for links and highlights. After changing colors, change the `?v=` number after `css/style.css` at the top of each page so browsers load the new colors.
 
 ## If something breaks
 

@@ -174,7 +174,12 @@ function buildLists() {
   fill("ta-courses", SITE.taCourses.map(c => `<li>${fmt(c)}</li>`).join(""));
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function startSite() {
   buildChrome();
   if (typeof SITE !== "undefined") buildLists();
-});
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startSite);
+} else {
+  startSite();
+}

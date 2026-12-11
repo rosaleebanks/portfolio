@@ -8,9 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="data.js" defer></script>
-  <script src="js/site.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261210">
+  <script>
+    /* Load the newest data.js and site.js every visit, so updates show right away. */
+    ["data.js", "js/site.js"].forEach(function (f) {
+      var s = document.createElement("script");
+      s.src = f + "?v=" + Date.now(); s.async = false;
+      document.head.appendChild(s);
+    });
+  </script>
 </head>
 <body>
 <main class="wrap">
