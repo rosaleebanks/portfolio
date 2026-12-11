@@ -409,13 +409,24 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
   position: absolute; bottom: 2px; left: 0; width: 84px; height: 45px; z-index: 2;
   animation: cat-stroll 34s linear infinite;
 }
-.cat-walk .cat { display: block; animation: cat-turn 34s step-end infinite; }
+.cat-walk .cat-dir { position: relative; width: 84px; height: 45px; animation: cat-turn 34s step-end infinite; }
+.cat-walk .cat, .cat-walk .cat-flop { display: block; position: absolute; left: 0; top: 0; }
+.cat-walk .cat-flop { visibility: hidden; }
+.cat-walk:hover .cat, .cat-walk.flop .cat { visibility: hidden; }
+.cat-walk:hover .cat-flop, .cat-walk.flop .cat-flop { visibility: visible; animation: cat-roll .35s ease-out; }
+.cat-flop .paw { fill: #1d1626; transform-box: fill-box; transform-origin: 50% 100%; animation: paw-wiggle .4s ease-in-out infinite alternate; }
+.cat-flop .paw-b { animation-direction: alternate-reverse; }
+.cat-flop .flop-heart { transform-box: fill-box; transform-origin: center; animation: heart-float 1.4s ease-out infinite; }
+@keyframes cat-roll { from { transform: rotate(-35deg) translateY(-6px); } to { transform: none; } }
+@keyframes paw-wiggle { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes heart-float { 0% { opacity: 0; transform: translateY(8px) scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px) scale(1.1); } }
 .cat .leg { fill: #1d1626; transform-box: fill-box; transform-origin: 50% 0; }
 .cat .leg-a { animation: cat-step .5s ease-in-out infinite alternate; }
 .cat .leg-b { animation: cat-step .5s ease-in-out infinite alternate-reverse; }
 .cat .cat-head { animation: cat-bob .5s ease-in-out infinite alternate; }
 .cat .cat-tail { transform-box: fill-box; transform-origin: 100% 100%; animation: cat-tail 1.6s ease-in-out infinite alternate; }
-.cat-walk:hover, .cat-walk:hover * { animation-play-state: paused; }
+.cat-walk { cursor: pointer; }
+.cat-walk:hover, .cat-walk:hover .cat-dir, .cat-walk.flop, .cat-walk.flop .cat-dir { animation-play-state: paused; }
 @keyframes cat-stroll {
   0%, 4% { left: 2%; }
   46%, 54% { left: calc(98% - 84px); }
@@ -429,6 +440,6 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
 @keyframes cat-bob { from { transform: translateY(0); } to { transform: translateY(1.5px); } }
 @keyframes cat-tail { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .cat-walk, .cat-walk * { animation: none !important; }
+  .cat-walk, .cat-walk .cat-dir, .cat-walk .cat *, .cat-walk .cat-flop, .cat-walk .cat-flop * { animation: none !important; }
   .cat-walk { left: auto; right: 6%; }
 }
