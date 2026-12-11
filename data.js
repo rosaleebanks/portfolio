@@ -64,6 +64,13 @@ const SITE = {
       link: "https://campusphilly.org/2026/01/29/community-college-simplified-a-quick-guide-for-students/"
     },
     {
+      when: "May 2025",
+      title: "I graduated with my master's in Criminal Justice",
+      image: "images/news/masters-graduation.jpg",
+      alt: "Rosalee Banks smiling in her graduation gown as gold confetti falls",
+      link: "grad-masters.html"
+    },
+    {
       when: "Spring 2023",
       title: "Undergraduate honors: LAURA Scholar and Criminal Justice Excellence Award",
       image: "images/news/undergrad-awards.jpg",
