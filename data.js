@@ -39,7 +39,7 @@ const SITE = {
       when: "December 2026",
       title: "Recipient of the 2026 Ralph B. Taylor Good Citizenship Award",
       image: "images/news/taylor-award.jpg",
-      alt: "Rosalee Banks holding her award certificate with a fellow award winner",
+      alt: "Rosalee Banks and Adrienne Brookstein holding their department award certificates",
       link: "award-taylor.html"
     },
     {

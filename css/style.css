@@ -457,3 +457,7 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
   .marquee-track { animation: none; flex-wrap: wrap; min-width: 0; flex-shrink: 1; }
   .marquee-track[aria-hidden="true"] { display: none; }
 }
+
+/* Photo with a caption and credit */
+.credit-figure { margin: 0; }
+.credit-figure figcaption { margin-top: 10px; font-size: .92rem; color: var(--muted); line-height: 1.5; }
