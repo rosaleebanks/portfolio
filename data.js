@@ -182,6 +182,7 @@ const SITE = {
   media: [
     { outlet: "Campus Philly", date: "2026, November 9", title: "First-Gen Journal Entry: Rosalee Banks", link: "https://campusphilly.org/2026/11/09/first-gen-journal-entry-rosalee-banks/" },
     { outlet: "Campus Philly", date: "2026, January 29", title: "Community college, simplified: A quick guide for students", link: "https://campusphilly.org/2026/01/29/community-college-simplified-a-quick-guide-for-students/" },
+    { outlet: "Tycues Media", date: "2025", title: "Client testimonial: Rosalee, Class of 2025", link: "https://www.tycues.com/faqs" },
     { outlet: "The Temple News", date: "2022, February 22", title: "Temple University Parliament discusses their second semester resolutions", link: "https://temple-news.com/temple-university-parliament-discusses-their-second-semester-goals/" },
     { outlet: "The Temple News", date: "2021, October 12", title: "Temple Parliament adds members, works on new resolutions", link: "https://temple-news.com/temple-parliament-adds-members-works-on-new-resolution/" }
   ],
