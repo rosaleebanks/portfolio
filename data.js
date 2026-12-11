@@ -65,7 +65,7 @@ const SITE = {
     },
     {
       when: "May 2025",
-      title: "I graduated with my master's in Criminal Justice",
+      title: "Master's Graduation",
       image: "images/news/masters-graduation.jpg",
       alt: "Rosalee Banks smiling in her graduation gown as gold confetti falls",
       link: "grad-masters.html"
