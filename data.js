@@ -124,12 +124,20 @@ const SITE = {
       link: "https://www.instagram.com/uslistudentprogram/"
     },
     {
-      title: "EmpowerOwls and TempleUnited campaigns",
-      where: "@empowerowls, Temple Student Government",
-      year: "2022 to 2023",
-      type: "Branding and social media",
-      text: "I built the EmpowerOwls Instagram and the TempleUnited brand identity, including videos, photos, and print materials. EmpowerOwls won with over 69% of the student vote.",
-      link: "https://www.instagram.com/empowerowls/"
+      title: "EmpowerOwls campaign strategy",
+      where: "Temple Student Government executive campaign",
+      year: "2023",
+      type: "Campaign advisor",
+      text: "As campaign advisor, I helped a team of undergraduates build a three-month campaign strategy. EmpowerOwls won with over 69% of the student vote.",
+      link: "https://temple-news.com/empower-owls-win-2023-tsg-election/"
+    },
+    {
+      title: "TempleUnited brand identity",
+      where: "Temple Student Government executive campaign",
+      year: "2022",
+      type: "Communications director",
+      text: "As communications director, I created and managed the full brand identity for the winning TempleUnited campaign. I made the videos, photos, and print materials that helped get out the vote.",
+      link: "https://temple-news.com/tsg-announces-candidates-for-2022-23-elections/"
     }
   ],
 
