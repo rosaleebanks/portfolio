@@ -37,7 +37,7 @@ const SITE = {
   news: [
     {
       when: "December 2026",
-      title: "I won the Ralph B. Taylor Good Citizenship Award",
+      title: "Recipient of the 2026 Ralph B. Taylor Good Citizenship Award",
       image: "images/news/taylor-award.jpg",
       alt: "Rosalee Banks holding her award certificate with a fellow award winner",
       link: "award-taylor.html"
@@ -51,7 +51,7 @@ const SITE = {
     },
     {
       when: "In press",
-      title: "Chapter accepted: Oxford Handbook, on virtual ethnography",
+      title: "Accepted for publication: Oxford Handbook chapter on virtual ethnography",
       image: "images/news/chapter-accepted.svg",
       alt: "Illustration of a book chapter with an Accepted stamp",
       link: "pub-oxford-handbook.html"
