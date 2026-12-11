@@ -51,7 +51,7 @@ Save your CV as a PDF named **`Banks_CV.pdf`**. In the `files` folder on GitHub,
 
 ### Change text on a page
 
-Each page has its own file: `index.html` (Home), `research.html`, `publications.html`, `teaching.html`, `service.html`, and `cv.html`. Find the sentence you want to change and edit it. Text sits between tags like `<p>` and `</p>`. Change the words, and leave the tags alone.
+Each page has its own file: `index.html` (Home), `research.html` (Research and Publications), `teaching.html`, `service.html`, and `cv.html`. Find the sentence you want to change and edit it. Text sits between tags like `<p>` and `</p>`. Change the words, and leave the tags alone.
 
 ### Add a research project
 
