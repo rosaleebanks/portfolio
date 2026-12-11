@@ -487,3 +487,15 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
 .story-tap { position: absolute; top: 0; bottom: 0; width: 40%; z-index: 4; background: none; border: 0; padding: 0; cursor: pointer; }
 .story-tap.prev { left: 0; } .story-tap.next { right: 0; width: 60%; }
 .note-small { font-size: .85rem; color: var(--muted); }
+
+/* What I do: clean, professional cards */
+.pro-tile { position: relative; overflow: hidden; }
+.pro-tile::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--pink)); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.pro-tile:hover { transform: translateY(-3px); }
+.pro-tile:hover::before { transform: scaleX(1); }
+.ico-wrap { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #f1e9fb; }
+.ico { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pro-tile h3 { margin-top: .8rem; }
+.pro-tile { display: flex; flex-direction: column; align-items: flex-start; }
+.pro-tile .go { margin-top: auto; padding-top: .8rem; }
