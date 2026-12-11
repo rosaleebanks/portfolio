@@ -443,3 +443,17 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
   .cat-walk, .cat-walk .cat-dir, .cat-walk .cat *, .cat-walk .cat-flop, .cat-walk .cat-flop * { animation: none !important; }
   .cat-walk { left: auto; right: 6%; }
 }
+
+/* Chips that glide sideways in one line (Research page) */
+.marquee { display: flex; overflow: hidden; gap: 10px; padding: 4px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee-track { flex-wrap: nowrap; flex-shrink: 0; margin: 0; min-width: max-content; animation: marquee 28s linear infinite; }
+.marquee-track li { white-space: nowrap; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-100% - 10px)); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; min-width: 0; flex-shrink: 1; }
+  .marquee-track[aria-hidden="true"] { display: none; }
+}
