@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261210h">
+  <link rel="stylesheet" href="css/style.css?v=20261210i">
   <script>
     /* Load the newest data.js and site.js every visit, so updates show right away. */
     ["data.js", "js/site.js"].forEach(function (f) {
@@ -27,7 +27,8 @@
       <h1>Owls on the Hill story takeover</h1>
       <p>Temple University's official Instagram, @templeuniv</p>
     </section>
-    <p class="intro-text">For Owls on the Hill, Temple students traveled to the Pennsylvania Capitol in Harrisburg to advocate for the university's state funding. I took over Temple's official Instagram stories for the day and documented it from the early bus ride to the last Q&amp;A.</p>
+    <p class="intro-text">For Owls on the Hill, Temple students traveled to the Pennsylvania Capitol in Harrisburg to advocate for the university's state funding. I took over Temple's official Instagram stories, an account with more than 130,000 followers, and documented the day from the early bus ride to the last Q&amp;A.</p>
+    <p class="intro-text">Read more in Temple Now: <a href="https://now.temple.edu/news/2026-04-06/annual-owls-hill-students-advocate-temples-funding" target="_blank" rel="noopener">At annual Owls on the Hill, students advocate for Temple's funding</a>.</p>
     <p class="intro-text">Tap through the story here. Tap the right side to go forward, the left side to go back, and hold to pause.</p>
     <p class="note-small">Recreated from screenshots of the original story for my portfolio.</p>
   </div>
@@ -35,19 +36,19 @@
     <div class="story-bars"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
     <div class="story-head"><span class="story-avatar">T</span><span><strong>Owls on the Hill</strong><small>takeover by Rosalee &middot; Mar 24</small></span></div>
     <div class="story-slides">
-      <figure class="story-slide active" data-caption="Good morning, Owls! Heading to Harrisburg">
+      <figure class="story-slide active" data-caption="">
         <img src="images/takeover/01-good-morning.jpg" alt="Rosalee and a fellow student cheering on the bus, holding a red Temple folder">
       </figure>
-      <figure class="story-slide" data-caption="Prepping on the drive out">
+      <figure class="story-slide" data-caption="">
         <img src="images/takeover/02-prepping.jpg" alt="A student reviewing talking points on the bus">
       </figure>
-      <figure class="story-slide" data-caption="Necessities to document the day">
+      <figure class="story-slide" data-caption="">
         <img src="images/takeover/03-necessities.jpg" alt="Two vintage digital cameras on a Temple Government Affairs folder" loading="lazy">
       </figure>
-      <figure class="story-slide" data-caption="@templeupdate in the building">
+      <figure class="story-slide" data-caption="">
         <img src="images/takeover/04-templeupdate.jpg" alt="A Temple Update student filming at the Capitol" loading="lazy">
       </figure>
-      <figure class="story-slide" data-caption="Inside the Harrisburg Capitol">
+      <figure class="story-slide" data-caption="">
         <img src="images/takeover/05-capitol-dome.jpg" alt="The painted dome of the Pennsylvania Capitol rotunda" loading="lazy">
       </figure>
       <figure class="story-slide" data-caption="Hooter the Owl at the Capitol">
@@ -56,10 +57,10 @@
       <figure class="story-slide" data-caption="Meeting with legislators' offices">
         <img src="images/takeover/07-group.jpg" alt="Rosalee with Temple advocates in a legislator's office" loading="lazy">
       </figure>
-      <figure class="story-slide" data-caption="Q&amp;A with state reps and senators">
+      <figure class="story-slide" data-caption="">
         <img src="images/takeover/08-qa.jpg" alt="State legislators answering questions from students" loading="lazy">
       </figure>
-      <figure class="story-slide" data-caption="What a day!">
+      <figure class="story-slide" data-caption="">
         <img src="images/takeover/09-recap.jpg" alt="Selfie with a recap of the day's meetings and events" loading="lazy">
       </figure>
     </div>
@@ -84,6 +85,7 @@
     slides.forEach(function (s, k) { s.classList.toggle("active", k === i); });
     bars.forEach(function (b, k) { b.style.width = k < i ? "100%" : "0%"; });
     cap.textContent = slides[i].getAttribute("data-caption");
+    root.classList.toggle("has-caption", !!cap.textContent);
   }
   function tick(now) {
     if (!paused && !still) {

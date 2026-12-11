@@ -88,7 +88,7 @@ const SITE = {
       where: "@templeuniv, Temple University's official Instagram",
       year: "2026",
       type: "Instagram story takeover",
-      text: "I took over Temple's official Instagram stories on March 24, 2026, as students advocated for state funding at the Pennsylvania Capitol in Harrisburg. Tap through the whole story here.",
+      text: "I took over Temple's official Instagram stories (130K+ followers) on March 24, 2026, as students advocated for state funding at the Pennsylvania Capitol in Harrisburg. Tap through the whole story here.",
       link: "takeover.html"
     },
     {
