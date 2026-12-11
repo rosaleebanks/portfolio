@@ -376,3 +376,19 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
 .create-card p { color: var(--ink); }
 .site-nav a { padding: 6px 9px; }
 @media (min-width: 900px) { #what-i-do { grid-template-columns: repeat(3, 1fr); } }
+
+/* Two taped polaroids in the hero */
+.photo-stack { position: relative; height: 440px; width: 100%; max-width: 480px; margin: 0 auto; }
+.photo-stack .polaroid { position: absolute; margin: 0; padding-bottom: 46px; }
+.photo-stack .polaroid.one { width: 255px; top: 70px; left: 0; transform: rotate(-4deg); z-index: 2; }
+.photo-stack .polaroid.two { width: 225px; top: 0; right: 0; transform: rotate(5deg); z-index: 1; padding-bottom: 28px; }
+.photo-stack .polaroid.two img { aspect-ratio: 4 / 5; }
+.photo-stack .polaroid.two::before { left: 55%; transform: translateX(-50%) rotate(6deg);
+  background: repeating-linear-gradient(45deg, rgba(154,114,214,.55) 0 8px, rgba(251,228,241,.85) 8px 16px); }
+@media (max-width: 760px) {
+  .photo-stack { height: 300px; max-width: 350px; }
+  .photo-stack .polaroid { padding: 9px 9px 38px; }
+  .photo-stack .polaroid.one { width: 180px; top: 50px; }
+  .photo-stack .polaroid.two { width: 160px; padding-bottom: 20px; }
+  .photo-stack .polaroid figcaption { font-size: 1.25rem; bottom: 6px; }
+}
