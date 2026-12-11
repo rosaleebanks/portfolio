@@ -392,3 +392,14 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
   .photo-stack .polaroid.two { width: 160px; padding-bottom: 20px; }
   .photo-stack .polaroid figcaption { font-size: 1.25rem; bottom: 6px; }
 }
+
+/* Intro text with a polaroid beside it (Content page) */
+.intro-split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; margin: 8px 0 12px; }
+.intro-split .intro-text { font-size: 1.1rem; margin-top: 1.2rem; }
+.intro-split .polaroid { margin-top: 40px; }
+.polaroid.tall { width: min(270px, 100%); }
+.polaroid.tall img { aspect-ratio: 4 / 5; }
+@media (max-width: 760px) {
+  .intro-split { grid-template-columns: 1fr; gap: 28px; }
+  .polaroid.tall { width: 230px; }
+}
