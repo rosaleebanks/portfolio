@@ -403,3 +403,32 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
   .intro-split { grid-template-columns: 1fr; gap: 28px; }
   .polaroid.tall { width: 230px; }
 }
+
+/* Little black cat walking along the bottom of the hero */
+.cat-walk {
+  position: absolute; bottom: 2px; left: 0; width: 84px; height: 45px; z-index: 2;
+  animation: cat-stroll 34s linear infinite;
+}
+.cat-walk .cat { display: block; animation: cat-turn 34s step-end infinite; }
+.cat .leg { fill: #1d1626; transform-box: fill-box; transform-origin: 50% 0; }
+.cat .leg-a { animation: cat-step .5s ease-in-out infinite alternate; }
+.cat .leg-b { animation: cat-step .5s ease-in-out infinite alternate-reverse; }
+.cat .cat-head { animation: cat-bob .5s ease-in-out infinite alternate; }
+.cat .cat-tail { transform-box: fill-box; transform-origin: 100% 100%; animation: cat-tail 1.6s ease-in-out infinite alternate; }
+.cat-walk:hover, .cat-walk:hover * { animation-play-state: paused; }
+@keyframes cat-stroll {
+  0%, 4% { left: 2%; }
+  46%, 54% { left: calc(98% - 84px); }
+  96%, 100% { left: 2%; }
+}
+@keyframes cat-turn {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(-1); }
+}
+@keyframes cat-step { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+@keyframes cat-bob { from { transform: translateY(0); } to { transform: translateY(1.5px); } }
+@keyframes cat-tail { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .cat-walk, .cat-walk * { animation: none !important; }
+  .cat-walk { left: auto; right: 6%; }
+}
