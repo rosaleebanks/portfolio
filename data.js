@@ -97,7 +97,7 @@ const SITE = {
       year: "2026",
       type: "Instagram reel",
       text: "A reel for the department's Instagram promoting the graduate student association's Halloween bake sale.",
-      link: "https://www.instagram.com/temple_cj/"
+      link: "https://www.instagram.com/temple_cj/reel/DfFWM67hOae/"
     },
     {
       title: "\"Day in My Life\" reel",
