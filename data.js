@@ -84,6 +84,14 @@ const SITE = {
      Leave link empty ("") if there is nothing to link to yet. */
   creations: [
     {
+      title: "Owls on the Hill story takeover",
+      where: "@templeuniv, Temple University's official Instagram",
+      year: "2026",
+      type: "Instagram story takeover",
+      text: "I took over Temple's official Instagram stories on March 24, 2026, as students advocated for state funding at the Pennsylvania Capitol in Harrisburg. Tap through the whole story here.",
+      link: "takeover.html"
+    },
+    {
       title: "Halloween Bake Sale reel",
       where: "@temple_cj, Temple Criminal Justice",
       year: "2026",
