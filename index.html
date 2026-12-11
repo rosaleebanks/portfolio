@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Pacifico&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261210n">
+  <link rel="stylesheet" href="css/style.css?v=20261210o">
   <script>
     /* Load the newest data.js and site.js every visit, so updates show right away. */
     ["data.js", "js/site.js"].forEach(function (f) {
@@ -141,7 +141,8 @@
       <p>Most of all, I love bringing people together. That might mean curating speakers for TEDx, leading a graduate student association, running a bake sale, or planning a department trip to a Flyers game.</p>
     </div>
     <div class="note-card script">
-      a few things about me:
+      <span class="note-date" id="note-date"></span>
+      I am:
       <ul>
         <li>first-gen and proud</li>
         <li>community college to PhD</li>
@@ -216,6 +217,11 @@
 
 </main>
 <script>
+  /* The sticky note shows today's date, like a note written today. */
+  (function () {
+    var d = new Date();
+    document.getElementById("note-date").textContent = (d.getMonth() + 1) + "/" + d.getDate() + "/" + String(d.getFullYear()).slice(-2);
+  })();
   /* On phones, a tap makes the cat flop over; another tap and it walks again. */
   document.querySelector(".cat-walk").addEventListener("click", function () { this.classList.toggle("flop"); });
 </script>
