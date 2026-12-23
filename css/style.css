@@ -662,3 +662,5 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
   background: linear-gradient(90deg, #faf6ff 0%, #dcc8f5 45%, #b592e3 50%, #dcc8f7 100%);
 }
 @supports not selector(::-webkit-scrollbar) { .about-scroll { scrollbar-color: #b592e3 #f1e9fb; } }
+
+.go-birds { color: #00843d; } /* Kelly green, for the Eagles */
