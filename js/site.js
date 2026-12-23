@@ -50,7 +50,16 @@ function buildChrome() {
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Main">${nav}</nav>
     </div>`;
+  /* Home page: show the corner name only after the big name scrolls away. */
+  const bigName = document.querySelector(".home-hero .wordart");
+  if (bigName) header.classList.add("name-hidden");
   document.body.prepend(header);
+  if (bigName) {
+    new IntersectionObserver(([entry]) =>
+      header.classList.toggle("name-hidden", entry.isIntersecting),
+      { rootMargin: "-64px 0px 0px 0px" }
+    ).observe(bigName);
+  }
   header.querySelector(".menu-toggle").addEventListener("click", e => {
     const nav = header.querySelector(".site-nav");
     const open = nav.classList.toggle("open");
