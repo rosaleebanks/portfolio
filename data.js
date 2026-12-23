@@ -58,7 +58,7 @@ const SITE = {
     },
     {
       when: "March 2026",
-      title: "Took over Temple University's Instagram stories (130K+ followers) for Owls on the Hill",
+      title: "@templeuniv story takeover\nOwls on the Hill",
       image: "images/takeover/06-hooter.jpg",
       alt: "Hooter the Owl at the Pennsylvania Capitol in Harrisburg",
       link: "takeover.html"

@@ -93,7 +93,7 @@ function buildCarousel() {
       <div class="news-img"><img src="${n.image}" alt="${fmt(n.alt || n.title)}" loading="lazy"></div>
       <div class="news-body">
         <span class="label">${fmt(n.when)}</span>
-        <h3>${fmt(n.title)}</h3>
+        <h3>${fmt(n.title).replace(/\n/g, "<br>")}</h3>
         <span class="go">${isExternal(n.link) ? "Read the article" : "Learn more"} &rarr;</span>
       </div>
     </a>`;
