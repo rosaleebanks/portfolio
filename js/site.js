@@ -46,7 +46,7 @@ function buildChrome() {
   header.className = "site-header";
   header.innerHTML = `
     <div class="wrap">
-      <a class="site-name" href="index.html">Rosalee's website</a>
+      <a class="site-name" href="index.html">Rosalee's Website</a>
       <nav class="site-nav" id="site-nav" aria-label="Main">${nav}</nav>
     </div>`;
   /* Home page: show the corner name only after the big name scrolls away. */
