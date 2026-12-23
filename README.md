@@ -1,6 +1,14 @@
 # Rosalee Banks: academic website
 
-Live site: https://rosaleebanks.github.io/portfolio/
+[![Home page of Rosalee Banks's website](images/site-preview.jpg)](https://rosaleebanks.github.io/portfolio/)
+
+**[Visit the live site](https://rosaleebanks.github.io/portfolio/)**
+
+I'm a PhD student in Criminal Justice at Temple University. This is the home for my research, teaching, service, and creative work.
+
+[Research and Publications](https://rosaleebanks.github.io/portfolio/research.html) · [Teaching](https://rosaleebanks.github.io/portfolio/teaching.html) · [Service](https://rosaleebanks.github.io/portfolio/service.html) · [Guest Lecture](https://rosaleebanks.github.io/portfolio/guest-lectures.html) · [Content](https://rosaleebanks.github.io/portfolio/content.html) · [CV](https://rosaleebanks.github.io/portfolio/cv.html)
+
+---
 
 This is a plain HTML website. GitHub Pages publishes it automatically every time a change is saved to the `main` branch. Changes usually show up on the live site within one or two minutes.
 
