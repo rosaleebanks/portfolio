@@ -46,8 +46,7 @@ function buildChrome() {
   header.className = "site-header";
   header.innerHTML = `
     <div class="wrap">
-      <a class="site-name" href="index.html">Rosalee Banks</a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="site-name" href="index.html">Rosalee Banks's personal website</a>
       <nav class="site-nav" id="site-nav" aria-label="Main">${nav}</nav>
     </div>`;
   /* Home page: show the corner name only after the big name scrolls away. */
@@ -57,14 +56,9 @@ function buildChrome() {
   if (bigName) {
     new IntersectionObserver(([entry]) =>
       header.classList.toggle("name-hidden", entry.isIntersecting),
-      { rootMargin: "-64px 0px 0px 0px" }
+      { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }
     ).observe(bigName);
   }
-  header.querySelector(".menu-toggle").addEventListener("click", e => {
-    const nav = header.querySelector(".site-nav");
-    const open = nav.classList.toggle("open");
-    e.currentTarget.setAttribute("aria-expanded", open);
-  });
 
   const footer = document.createElement("footer");
   footer.className = "site-footer";
