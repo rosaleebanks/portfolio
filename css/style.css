@@ -579,7 +579,7 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
 .hero-photo figcaption { color: var(--muted); font-size: .9rem; line-height: 1.45; margin-top: 12px; }
 
 /* Photos as 2000s Mac pop-up windows, in the same purple as the tabs */
-.popups { display: grid; grid-template-columns: 1.4fr 1fr 1.45fr; align-items: start; margin: 56px 0 40px; }
+.popups { display: grid; grid-template-columns: 1.3fr 1fr 1.4fr; align-items: start; margin: 40px 0; }
 .popup {
   margin: 0; position: relative; overflow: hidden;
   border: 1px solid var(--tab-edge); border-radius: 11px 11px 5px 5px; background: #efe4fc;
@@ -601,13 +601,41 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
     36px 0 0 -1px #8d62c9, 36px 0 0 0 rgba(74, 40, 120, .4);
 }
 .popup img { display: block; width: 100%; height: auto; }
-.popup:nth-child(2) { z-index: 2; margin: 26px -14px 0; }
-.popup:nth-child(3) { z-index: 3; margin-top: 84px; }
+.popup:nth-child(1) { margin-top: 30px; }
+.popup:nth-child(2) { z-index: 2; margin: 0 -14px; }
+.popup:nth-child(2) img { aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 52%; }
+.popup:nth-child(3) { z-index: 3; margin-top: 70px; }
 .popup:hover { transform: scale(1.06); z-index: 4 !important; box-shadow: 0 20px 44px rgba(74, 40, 120, .36); }
 @media (max-width: 600px) {
-  .popups { grid-template-columns: 1fr; margin-top: 40px; }
-  .popup:nth-child(1) { margin-right: 28px; }
+  .popups { grid-template-columns: 1fr; }
+  .popup:nth-child(1) { margin: 0 28px 0 0; }
+  .popup.closed { display: none; }
   .popup:nth-child(2) { margin: -14px 0 0 90px; }
   .popup:nth-child(3) { margin: -14px 20px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .popup { transition: none; } }
+/* The red button closes its window (js/site.js adds the button) */
+.popup-close {
+  position: absolute; z-index: 1; top: 0; left: 3px; width: 28px; height: 28px;
+  padding: 0; border: 0; background: none; cursor: pointer;
+}
+.popup-close::before {
+  content: "\00d7"; position: absolute; top: 7px; left: 7px; width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 22%, #fff 0, #ff8f9f 38%, #d92f50 100%);
+  box-shadow: 0 0 0 1px rgba(120, 20, 50, .5);
+  font: 700 13px/13px Arial, sans-serif; text-align: center; color: transparent;
+}
+.popup-close:hover::before, .popup-close:focus-visible::before { color: #6d0f28; }
+.popup-close:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 6px; }
+.popup.closing { transform: scale(.8); opacity: 0; transition: transform .18s ease, opacity .18s ease; }
+.popup.closed { visibility: hidden; }
+.popups.all-closed { display: none; }
+
+/* Pages with the same gap between every section */
+.even-page .page-title { padding-bottom: 0; }
+.even-page .page-title h1 { margin-bottom: 0; }
+.even-page h2 { margin: 40px 0 20px; }
+.even-page .detail-hero { margin-top: 0; }
+.even-page .detail-hero p:first-child { margin-top: 0; }
+.even-page .detail-hero p:last-child { margin-bottom: 0; }
+.even-page .back { display: inline-block; margin: 0 0 40px; }

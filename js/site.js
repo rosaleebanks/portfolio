@@ -177,8 +177,31 @@ function buildLists() {
   fill("ta-courses", SITE.taCourses.map(c => `<li>${fmt(c)}</li>`).join(""));
 }
 
+/* ---------- Photo pop-up windows: the red button closes one ---------- */
+function buildPopups() {
+  document.querySelectorAll(".popups").forEach(box => {
+    box.querySelectorAll(".popup").forEach(win => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "popup-close";
+      btn.setAttribute("aria-label", "Close photo");
+      win.prepend(btn);
+      btn.addEventListener("click", () => {
+        win.classList.add("closing");
+        setTimeout(() => {
+          win.classList.add("closed");
+          const next = box.querySelector(".popup:not(.closed) .popup-close");
+          if (next) next.focus({ preventScroll: true });
+          else box.classList.add("all-closed");
+        }, 200);
+      });
+    });
+  });
+}
+
 function startSite() {
   buildChrome();
+  buildPopups();
   if (typeof SITE !== "undefined") buildLists();
 }
 if (document.readyState === "loading") {
