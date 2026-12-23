@@ -639,3 +639,26 @@ h2 .spark { color: var(--pink); font-size: .8em; margin-right: 6px; }
 .even-page .detail-hero p:first-child { margin-top: 0; }
 .even-page .detail-hero p:last-child { margin-bottom: 0; }
 .even-page .back { display: inline-block; margin: 0 0 40px; }
+
+/* Home: "A little about me" box that scrolls inside itself */
+.about-box {
+  position: relative; border: 1px solid var(--tab-edge); border-radius: 14px; overflow: hidden;
+  background: #fff; box-shadow: 0 10px 26px rgba(74, 40, 120, .12);
+}
+.about-scroll { height: 316px; overflow-y: scroll; padding: 22px 24px 46px; }
+.about-scroll p { margin: 0 0 1em; }
+.about-scroll p:last-child { margin-bottom: 0; }
+.about-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 14px; }
+/* Soft fade at the bottom hints that there is more to read */
+.about-box::after {
+  content: ""; position: absolute; left: 0; right: 18px; bottom: 0; height: 44px; pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, 0), #fff);
+}
+/* Glossy purple scroll bar, like the ones on 2000s Macs */
+.about-scroll::-webkit-scrollbar { width: 16px; }
+.about-scroll::-webkit-scrollbar-track { background: linear-gradient(90deg, #e4daf1, #faf7ff 60%, #efe7f9); border-left: 1px solid #d3c0ef; }
+.about-scroll::-webkit-scrollbar-thumb {
+  border: 1px solid var(--tab-edge); border-radius: 999px; min-height: 60px;
+  background: linear-gradient(90deg, #faf6ff 0%, #dcc8f5 45%, #b592e3 50%, #dcc8f7 100%);
+}
+@supports not selector(::-webkit-scrollbar) { .about-scroll { scrollbar-color: #b592e3 #f1e9fb; } }
