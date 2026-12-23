@@ -61,6 +61,10 @@ Save your CV as a PDF named **`Banks_CV.pdf`**. In the `files` folder on GitHub,
 
 Each page has its own file: `index.html` (Home), `research.html` (Research and Publications), `teaching.html`, `service.html`, and `cv.html`. Find the sentence you want to change and edit it. Text sits between tags like `<p>` and `</p>`. Change the words, and leave the tags alone.
 
+### Change the secret game room
+
+The pop-up behind "avid gamer" on the Home sticky note is near the bottom of `index.html`, under "Secret game room". Change the words there. The look of each game title is in `css/gaming.css`. A direct link to the full page version is `index.html#gaming`.
+
 ### Add a research project
 
 In `research.html`, copy one whole `<div class="card">` ... `</div>` block, paste it where you want it, and change the label, title, and description.

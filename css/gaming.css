@@ -1,0 +1,196 @@
+/* ==========================================================
+   SECRET GAME ROOM (Home page)
+   1. The sneaky "avid gamer" button on the sticky note
+   2. The pop-up window
+   3. The page inside it, and a look for each game
+   The game titles are drawn with free fonts and CSS, not logo files.
+   ========================================================== */
+
+/* ---------- 1. Sneaky button: plain handwriting until you hover ---------- */
+.sneaky {
+  position: relative; display: inline-block; margin: 0; padding: 0; border: 0; background: none;
+  font: inherit; line-height: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.sneaky-face { position: relative; display: inline-block; border-radius: 5px; }
+.sneaky:hover .sneaky-face, .sneaky:focus-visible .sneaky-face {
+  margin: -5px -12px; padding: 5px 12px; color: #4f2000; white-space: nowrap;
+  font: 400 .72rem/1.65rem "Press Start 2P", monospace; vertical-align: middle;
+  background:
+    radial-gradient(circle, #8a4300 0 1.6px, transparent 2px) 3px 3px / 7px 7px no-repeat,
+    radial-gradient(circle, #8a4300 0 1.6px, transparent 2px) calc(100% - 3px) 3px / 7px 7px no-repeat,
+    radial-gradient(circle, #8a4300 0 1.6px, transparent 2px) 3px calc(100% - 3px) / 7px 7px no-repeat,
+    radial-gradient(circle, #8a4300 0 1.6px, transparent 2px) calc(100% - 3px) calc(100% - 3px) / 7px 7px no-repeat,
+    linear-gradient(#fff3b8 0%, #ffd95a 46%, #f9b321 50%, #ffcf4d 100%);
+  box-shadow: inset 0 0 0 2px #fff0a8, 0 0 0 2px #8a4300, 0 6px 0 1px #a85a08, 0 11px 12px rgba(80, 40, 0, .35);
+  animation: block-bump .28s ease-out;
+}
+.sneaky:focus-visible { outline: 3px solid var(--accent); outline-offset: 9px; border-radius: 4px; }
+.sneaky:active .sneaky-face {
+  transform: translateY(5px); animation: none;
+  box-shadow: inset 0 0 0 2px #fff0a8, 0 0 0 2px #8a4300, 0 1px 0 1px #a85a08;
+}
+/* The coin that pops out of the block */
+.sneaky-coin {
+  position: absolute; left: calc(50% - 9px); top: -6px; width: 18px; height: 24px; border-radius: 50%;
+  opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent 42%, #b96a00 42% 58%, transparent 58%) center / 100% 54% no-repeat,
+              linear-gradient(100deg, #fff6c2, #ffcf3a 45%, #f0a010);
+  box-shadow: inset 0 0 0 2px #b96a00;
+}
+.sneaky:hover .sneaky-coin, .sneaky:focus-visible .sneaky-coin { animation: coin-pop .7s ease-out; }
+@keyframes block-bump { 0% { transform: none; } 45% { transform: translateY(-7px); } 100% { transform: none; } }
+@keyframes coin-pop {
+  0% { opacity: 1; transform: translateY(0) scaleX(1); }
+  25% { transform: translateY(-24px) scaleX(.2); }
+  50% { opacity: 1; transform: translateY(-38px) scaleX(1); }
+  75% { transform: translateY(-34px) scaleX(.2); }
+  100% { opacity: 0; transform: translateY(-26px) scaleX(1); }
+}
+/* Phones have no hover, so a dotted line gives a small hint */
+@media (hover: none) { .sneaky-face { border-bottom: 2px dotted #d0579a; border-radius: 0; } }
+
+/* ---------- 2. The pop-up window ---------- */
+.game-overlay[hidden] { display: none; }
+.game-overlay {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px;
+  background: rgba(42, 20, 74, .45);
+}
+.game-win {
+  display: flex; flex-direction: column; width: min(780px, 100%); height: min(660px, 100%);
+  border: 1px solid var(--tab-edge); border-radius: 12px 12px 6px 6px; overflow: hidden; outline: none;
+  box-shadow: 0 24px 70px rgba(30, 8, 66, .6); background: #150b2e;
+  animation: win-open .24s cubic-bezier(.2, 1.3, .5, 1);
+}
+@keyframes win-open { from { opacity: 0; transform: scale(.7); } }
+.game-bar {
+  flex: none; display: flex; align-items: center; gap: 2px; height: 38px; padding: 0 8px;
+  border-bottom: 1px solid var(--tab-edge);
+  background: linear-gradient(#faf6ff 0%, #dcc8f5 47%, #c0a1e7 50%, #e6d6fb 100%);
+  box-shadow: inset 0 1px 1px #fff;
+}
+.game-bar-title {
+  flex: 1; min-width: 0; margin-right: 96px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: .95rem; font-weight: 600; color: #4b3470; text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+}
+.gel { width: 32px; height: 36px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.gel span {
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 15px/1 Arial, sans-serif; color: #40105c;
+  background: radial-gradient(circle at 50% 18%, #fff 0, var(--g1) 42%, var(--g2) 100%);
+  box-shadow: 0 0 0 1px rgba(74, 40, 120, .5);
+}
+.gel-close { --g1: #ff9fae; --g2: #e5506d; }
+.gel-min { --g1: #f3d9ff; --g2: #c08cf0; }
+.gel-max { --g1: #d8c2ff; --g2: #a37be0; }
+.gel:hover span { filter: brightness(1.1); transform: scale(1.12); }
+.gel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+
+/* Maximized: fills the space under the site's tabs, like a regular page */
+.game-overlay.max { top: var(--game-top, 0px); z-index: 9; padding: 0; background: #150b2e; }
+.game-overlay.max .game-win { width: 100%; height: 100%; border-width: 0; border-radius: 0; box-shadow: none; animation: none; }
+
+/* ---------- 3. The page inside ---------- */
+.game-page {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; container-type: inline-size; outline: none;
+  color: #f3ecff; font: 400 1.4rem/1.45 "VT323", ui-monospace, Menlo, monospace;
+  scrollbar-color: #ff7ac8 #24124a;
+  background:
+    radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 97px 113px,
+    radial-gradient(circle, #ff9ad8 0 1px, transparent 1.8px) 31px 47px / 151px 139px,
+    radial-gradient(circle, #8be9ff 0 1px, transparent 1.6px) 63px 19px / 181px 167px,
+    linear-gradient(#150b2e, #2b1158 60%, #45155f);
+  background-attachment: local, local, local, scroll;
+}
+.game-page:focus-visible { box-shadow: inset 0 0 0 3px #ff7ac8; }
+.game-inner { max-width: 1060px; margin: 0 auto; padding: 26px 22px 40px; }
+.game-page p { margin: 0; }
+.game-page p + p { margin-top: .7em; }
+
+.game-head { text-align: center; margin-bottom: 24px; }
+.game-head h2 {
+  margin: 0; padding: 0; border: 0; color: #ffe066; font: 400 1.45rem/1.6 "Press Start 2P", monospace;
+  text-shadow: 3px 3px 0 #d0379a, 6px 6px 0 #4a1a86;
+}
+.game-head .p1 { margin-top: 14px; color: #8be9ff; font-size: 1.45rem; }
+.game-head .p1 b { color: #ff7ac8; font-weight: 400; }
+
+.game-grid { display: grid; gap: 20px; }
+.gp { padding: 20px 22px; border: 3px solid var(--edge, #8d62c9); background: var(--fill, #1d1040); }
+.gp-title { display: block; margin: 0 0 12px; }
+
+/* Panels */
+.gp-ps { --edge: #3f7bff; --fill: #071a4a; }
+.gp-fallout { --edge: #2fae5a; color: #8dffb0;
+  background: repeating-linear-gradient(rgba(0, 0, 0, .22) 0 2px, transparent 2px 4px), radial-gradient(ellipse at 50% 30%, #0d3a1e, #051a0d); }
+.gp-fortnite { --edge: #ffe14d; background: linear-gradient(135deg, #1d4fb8, #5b2bb5); }
+.gp-cyber { --edge: #fcee0a; background: linear-gradient(rgba(0, 240, 255, .07) 1px, transparent 1px) 0 0 / 100% 22px, #0b0b12;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
+.gp-shoot { --edge: #a6ff3d; background: linear-gradient(120deg, #3b0f66 40%, #7a2f12); }
+.gp-mine { border: 3px solid #3a2414; border-top: 0; position: relative; padding-top: 42px;
+  background: repeating-conic-gradient(#5a3b22 0 25%, #4f331d 0 50%) 0 0 / 32px 32px; }
+.gp-mine::before { content: ""; position: absolute; left: -3px; right: -3px; top: 0; height: 24px;
+  background: repeating-linear-gradient(90deg, #5aa53a 0 16px, #6cbb45 16px 32px, #4e9431 32px 48px);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 92% 60%, 92% 100%, 80% 100%, 80% 60%, 66% 60%, 66% 90%, 52% 90%, 52% 60%, 40% 60%, 40% 100%, 26% 100%, 26% 60%, 12% 60%, 12% 90%, 0 90%); }
+.gp-hog { --edge: #c9a24a; border-style: double; border-width: 6px; background: radial-gradient(ellipse at 50% 0, #33305c, #14132b); }
+.gp-party { --edge: #ff5d5d; background: linear-gradient(160deg, #10206b, #4b1d86 70%, #8a2b86); }
+
+/* Game titles written like the game. They sit inside her sentences. */
+.g { display: inline-block; white-space: nowrap; line-height: 1.15; vertical-align: -.06em; margin: 2px .12em; }
+.g-ps { font: 700 1.25rem/1.15 "Zen Dots", sans-serif; color: #fff; text-shadow: 0 0 12px #4b8dff; }
+.ps-shapes { display: block; margin-bottom: 8px; }
+.nb { white-space: nowrap; }
+
+.g-fallout { font: 400 1.45rem/1.15 "Bowlby One", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; color: #ffe27a;
+  text-shadow: -1px -1px 0 #14264d, 1px -1px 0 #14264d, -1px 1px 0 #14264d, 2px 2px 0 #14264d, 3px 3px 0 #0a1530; }
+.g-fallout .bolt { display: inline-block; width: .5em; height: .95em; margin: 0 .02em; vertical-align: -.12em; background: #fff;
+  clip-path: polygon(58% 0, 8% 56%, 44% 56%, 26% 100%, 94% 38%, 56% 38%, 88% 0); }
+.g-vegas { font: 400 1.5rem/1.15 "Limelight", serif; color: #ffd9a0; text-shadow: 0 0 4px #ff9a2e, 0 0 12px #ff6a00, 0 0 22px #ff3d00; }
+.g-76 { color: #ffd23c; font-size: 1.15em; }
+
+.g-fortnite { font: 400 1.75rem/1.1 "Luckiest Guy", Impact, sans-serif; text-transform: uppercase; color: #fff; transform: rotate(-3deg);
+  text-shadow: 2px 2px 0 #14246b, 3px 3px 0 #14246b, 4px 4px 0 #14246b; }
+.g-cyber { font: italic 900 1.35rem/1.15 "Orbitron", sans-serif; text-transform: uppercase; letter-spacing: .02em; color: #ff4fc3; transform: skewX(-6deg);
+  text-shadow: 0 0 5px #ff1fae, 0 0 14px #ff1fae, 0 0 28px #ff1fae; animation: neon 5s steps(1) infinite; }
+.cy-path { color: #fcee0a; }
+.g-hol { font: 400 1.65rem/1.15 "Rubik Wet Paint", sans-serif; color: #b6ff3b; text-shadow: 2px 2px 0 #ff3fb4, 0 0 14px rgba(166, 255, 61, .6); }
+.g-border { font: 400 1.8rem/1.1 "Bangers", Impact, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: #ffc814; transform: rotate(-2deg);
+  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 4px 4px 0 #000, 5px 5px 0 #e2501c; }
+.g-mine { font: 400 1.05rem/1.4 "Press Start 2P", monospace; text-transform: uppercase; color: #d6d6d6;
+  text-shadow: 0 -1px 0 #fff, 2px 2px 0 #4a4a4a, 3px 3px 0 #2b2b2b, 4px 4px 0 #111; }
+.g-hog { font: 700 1.45rem/1.2 "Cinzel Decorative", serif; color: #f0cf7a; text-shadow: 0 0 14px rgba(240, 207, 122, .6), 1px 1px 0 #3d2c08; }
+.g-switch { font: 700 1.05rem/1.5 "Fredoka", sans-serif; color: #fff; background: #d9000f; padding: 1px 10px; border-radius: 7px 14px 14px 7px; }
+.g-jack { font: 400 1.4rem/1.2 "Titan One", sans-serif; color: #fff; }
+.g-jack i, .g-mario i { font-style: normal; display: inline-block; }
+.g-jack i { text-shadow: 2px 2px 0 #000; color: #4fe3ff; }
+.g-jack i:nth-child(odd) { transform: rotate(-7deg); color: #ffe14d; } .g-jack i:nth-child(even) { transform: translateY(2px) rotate(5deg); }
+.g-mario { font: 400 1.5rem/1.15 "Lilita One", sans-serif; white-space: normal; text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff, 2px 3px 0 #06124a; }
+.g-mario b { font-weight: 400; white-space: nowrap; }
+.g-mario i:nth-child(4n+1) { color: #0b7be0; } .g-mario i:nth-child(4n+2) { color: #d98e00; }
+.g-mario i:nth-child(4n+3) { color: #e3202a; } .g-mario i:nth-child(4n) { color: #17963a; }
+.g-winx { font: 400 1.6rem/1.2 "Berkshire Swash", cursive; color: #ffb3ec; text-shadow: 0 0 8px #ff4fc8, 1px 2px 0 #3a5bd9; }
+.g-winx::before, .g-winx::after { content: "\2726"; font-size: .6em; color: #9ff0ff; vertical-align: .4em; }
+@keyframes neon { 0%, 90%, 94%, 100% { opacity: 1; } 92%, 96% { opacity: .65; } }
+
+.game-foot { display: none; margin-top: 28px; }
+.game-foot button { font: inherit; color: #ffe066; background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.game-overlay.max .game-foot { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Wider window: two columns and bigger titles */
+@container (min-width: 820px) {
+  .game-inner { padding: 44px 32px 56px; }
+  .game-head h2 { font-size: 2.1rem; }
+  .game-grid { grid-template-columns: 1fr 1fr; gap: 26px; }
+  .gp-ps, .gp-fallout { grid-column: 1 / -1; }
+  .gp { padding: 26px 28px; } .gp-mine { padding-top: 46px; }
+}
+@media (max-width: 600px) {
+  .game-overlay { padding: 10px; }
+  .game-inner { padding: 22px 14px 32px; }
+  .game-head h2 { font-size: 1.1rem; }
+  .gp { padding: 16px; } .gp-mine { padding-top: 40px; }
+  .game-bar-title { margin-right: 8px; font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sneaky .sneaky-face, .sneaky .sneaky-coin, .game-win, .g-cyber { animation: none !important; }
+}
