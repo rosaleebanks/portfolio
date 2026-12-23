@@ -20,6 +20,30 @@ const CONTACT = {
   temple: "https://liberalarts.temple.edu/directory/rosalee-banks"
 };
 
+/* Visitor stats (Statcounter). Off until both values are filled in.
+   Rosalee: open the site once with ?me=1 on the end to skip counting
+   your own visits in that browser. ?me=0 turns counting back on. */
+const STATS = { project: "", security: "" };
+
+function countVisit() {
+  const me = new URLSearchParams(location.search).get("me");
+  try {
+    if (me === "1") localStorage.setItem("skipStats", "1");
+    if (me === "0") localStorage.removeItem("skipStats");
+    if (localStorage.getItem("skipStats")) return;
+  } catch (e) { /* storage is blocked: count as normal */ }
+  if (me === "1" || !STATS.project || !STATS.security) return;
+  if (location.hostname !== "rosaleebanks.github.io") return;
+  window.sc_project = Number(STATS.project);
+  window.sc_invisible = 1;
+  window.sc_security = STATS.security;
+  window.sc_https = 1;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://statcounter.com/counter/counter_xhtml.js";
+  document.head.append(s);
+}
+
 /* Turn *text* into italics and escape anything unsafe. */
 function fmt(s) {
   const safe = String(s || "")
@@ -203,6 +227,7 @@ function startSite() {
   buildChrome();
   buildPopups();
   if (typeof SITE !== "undefined") buildLists();
+  countVisit();
 }
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", startSite);
