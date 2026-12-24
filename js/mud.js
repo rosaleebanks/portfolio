@@ -94,22 +94,28 @@
         const pool = clamp(Math.min(up, down)) * (well > 0 && side > .02 ? 1 : 0);
         const both = 1 - (1 - a) * (1 - pool);
         cover[i] = clamp((both + (grain[i] - .5) * (.16 - .08 * crisp) - .5) * 3.2 + .5);
-        height[i] = (1 - (1 - dome) * (1 - pool * .5)) * 5.5 * S + (grain[i] - .5) * 1.5 + (lumps[i] - .5) * 3;
+        height[i] = (1 - (1 - dome) * (1 - pool * .5)) * 5.5 * S + (grain[i] - .5) * .7 + (lumps[i] - .5) * 3;
       }
     }
+    const film = blur(height, 1), damp = blur(cover, 4);
     const img = ctx.createImageData(W, H), d = img.data;
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
       const i = y * W + x, c = cover[i], o = i * 4;
       /* Soft shadow on the paper */
       const sh = y > 4 && x > 2 ? cover[i - 3 * W - 2] * .3 : 0;
-      if (c <= 0) { if (sh) { d[o] = 40; d[o + 1] = 24; d[o + 2] = 10; d[o + 3] = sh * 255; } continue; }
+      /* Water soaking into the paper around the clay */
+      const wet = ease(.03, .16, damp[i] + (lumps[i] - .5) * .06) * .09;
+      if (c <= 0) { const a = Math.max(sh, wet); d[o] = 96; d[o + 1] = 62; d[o + 2] = 36; d[o + 3] = a * 255; continue; }
       const dx = (height[i + 1] - height[i - 1]) * .55, dy = (height[i + W] - height[i - W]) * .55;
       const len = Math.hypot(dx, dy, 1), nx = -dx / len, ny = -dy / len, nz = 1 / len;
       const lit = clamp(nx * -.45 + ny * -.62 + nz * .64);
-      const shine = Math.pow(clamp(nx * -.26 + ny * -.36 + nz * .9), 30) * (.35 + lumps[i] * .5);
-      const tone = .34 + lit * .86, wet = .88 + grain[i] * .24;
-      const s = shine * 150;
-      d[o] = 138 * tone * wet + s; d[o + 1] = 86 * tone * wet + s * .93; d[o + 2] = 60 * tone * wet + s * .84;
+      /* Wet clay: a smooth film of water gives sharp highlights and a pale sky reflection on top edges */
+      const wx = (film[i + 1] - film[i - 1]) * .26, wy = (film[i + W] - film[i - W]) * .26, wl = Math.hypot(wx, wy, 1);
+      const face = clamp((wx * .34 + wy * .56 + .755) / wl);
+      const glint = ease(.955, .992, face) * .85 + Math.pow(face, 10) * .1;
+      const sky = Math.pow(1 - 1 / wl, 2) * clamp(wy / wl + .15) * .8;
+      const tone = .36 + lit * .74, s = (glint + sky) * 215;
+      d[o] = 166 * tone + s; d[o + 1] = 104 * tone + s * .97; d[o + 2] = 76 * tone + s * .95;
       d[o + 3] = Math.max(c, sh) * 255;
     }
     ctx.putImageData(img, 0, 0);

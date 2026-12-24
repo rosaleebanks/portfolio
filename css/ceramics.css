@@ -9,8 +9,10 @@
 
 /* ---------- 1. The button ---------- */
 .clay-line { white-space: nowrap; }
-.clay-button { transition: margin-right .35s ease; }
-.clay-button:hover, .clay-button:focus-visible { margin-right: 46px; z-index: 2; }
+.clay-button:hover, .clay-button:focus-visible { z-index: 2; }
+/* The rest of the line fades away while the clay is showing */
+.clay-rest { white-space: pre; transition: opacity .2s ease; }
+.clay-button:hover + .clay-rest, .clay-button:focus-visible + .clay-rest { opacity: 0; }
 .clay-button:hover .sneaky-face, .clay-button:focus-visible .sneaky-face {
   margin: 0; padding: 0; color: transparent; font: inherit; background: none; box-shadow: none; animation: none; transform: none; vertical-align: baseline;
 }
@@ -175,4 +177,4 @@
   .s3 { height: 120px; } .cd { width: 110px; } .c2 { bottom: 12px; } .side .stickers { bottom: 0; }
   .card-note { padding: 28px 20px 24px; }
 }
-@media (prefers-reduced-motion: reduce) { .clay-button, .clay-piece { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .clay-rest, .clay-piece { transition: none; } }
