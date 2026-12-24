@@ -5,7 +5,7 @@
 (function () {
   const FONTS = "https://fonts.googleapis.com/css2?family=Bangers&family=Berkshire+Swash&family=Bowlby+One" +
     "&family=Cinzel+Decorative:wght@700&family=Fredoka:wght@700&family=Lilita+One&family=Limelight&family=Luckiest+Guy" +
-    "&family=Orbitron:wght@900&family=Press+Start+2P&family=Rubik+Wet+Paint&family=Titan+One&family=VT323&family=Zen+Dots&display=swap";
+    "&family=Orbitron:wght@900&family=Oswald:wght@700&family=Press+Start+2P&family=Rubik+Wet+Paint&family=Sigmar+One&family=Titan+One&family=VT323&family=Zen+Dots&display=swap";
 
   const opener = document.getElementById("gamer-button");
   const overlay = document.getElementById("game-overlay");
