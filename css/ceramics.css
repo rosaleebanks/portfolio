@@ -1,158 +1,178 @@
 /* ==========================================================
-   SECRET CLAY STUDIO (Home page)
-   1. The "ceramics" button: a lump of mud that grows into the word
-   2. The page inside the pop-up: shiny glaze over raw clay
-   3. The pictures
-   4. The glass section about museums
+   SECRET ART BOARD (Home page)
+   1. The "ceramics" button on the sticky note (the mud is drawn in js/mud.js)
+   2. The bulletin board inside the pop-up
+   3. The pictures, as polaroids
+   4. The papers pinned to the board
    The window frame itself is shared with css/gaming.css.
    ========================================================== */
-.clay-filters { position: absolute; }
 
 /* ---------- 1. The button ---------- */
-.clay-button:hover, .clay-button:focus-visible { z-index: 2; }
+.clay-line { white-space: nowrap; }
+.clay-button { transition: margin-right .35s ease; }
+.clay-button:hover, .clay-button:focus-visible { margin-right: 46px; z-index: 2; }
 .clay-button:hover .sneaky-face, .clay-button:focus-visible .sneaky-face {
   margin: 0; padding: 0; color: transparent; font: inherit; background: none; box-shadow: none; animation: none; transform: none; vertical-align: baseline;
 }
-.clay-lump {
-  position: absolute; left: -14px; top: 50%; translate: 0 -50%; visibility: hidden;
-  font: 400 2.05rem/1.2 "Chango", "Arial Black", sans-serif; letter-spacing: .05em; white-space: nowrap;
-}
-.clay-button:hover .clay-lump, .clay-button:focus-visible .clay-lump { visibility: visible; }
-.clay-lump i { display: block; padding: 6px 14px 10px; font-style: normal; }
-.clay-mud { display: block; filter: url(#wet-mud) drop-shadow(0 5px 5px rgba(60, 25, 10, .4)); }
-.clay-mud i { color: #7a4327; -webkit-text-stroke: 15px #7a4327; stroke-linejoin: round; }
-.clay-word { position: absolute; inset: 0; filter: url(#wet-glaze); }
-.clay-word i {
-  color: transparent; -webkit-background-clip: text; background-clip: text;
-  background-image: linear-gradient(#8fe0d2 0 30%, #3fb3ab 58%, #e9a77c 66%);
-  background-size: 100% 100%;
-}
-.clay-button:hover .clay-mud i, .clay-button:focus-visible .clay-mud i { animation: mud-grow .55s cubic-bezier(.3, 1.4, .5, 1) both; }
-.clay-button:hover .clay-word i, .clay-button:focus-visible .clay-word i { animation: word-rise .5s .22s ease-out both, glaze-pour .7s .5s ease-in-out both; }
-.clay-button:active .clay-lump { transform: scale(1.04, .88); }
-@keyframes mud-grow {
-  0% { transform: scale(.08, .3); filter: blur(5px); }
-  45% { transform: scale(.55, 1.25); filter: blur(5px); }
-  100% { transform: none; filter: blur(0); }
-}
-@keyframes word-rise { from { opacity: 0; filter: blur(5px); transform: translateY(5px) scale(.94); } to { opacity: 1; filter: blur(0); transform: none; } }
-/* Starts as bare clay, then the glaze runs down the letters */
-@keyframes glaze-pour {
-  from { background-image: linear-gradient(#e9a77c, #e9a77c); background-size: 100% 100%; }
-  1% { background-image: linear-gradient(#8fe0d2 0 10%, #3fb3ab 19%, #e9a77c 22%); background-size: 100% 300%; background-position: 0 100%; }
-  to { background-image: linear-gradient(#8fe0d2 0 10%, #3fb3ab 19%, #e9a77c 22%); background-size: 100% 300%; background-position: 0 0; }
-}
+.mud { position: absolute; left: -12px; top: 50%; width: 128px; height: 50px; margin-top: -29px; pointer-events: none; visibility: hidden; }
+.clay-button:hover .mud, .clay-button:focus-visible .mud { visibility: visible; }
+.clay-button:active .mud { transform: translateY(2px); }
 
-/* ---------- 2. The page: glaze poured over raw clay ---------- */
-.clay-overlay .game-win, .clay-overlay.max { background: #8f4527; }
+/* ---------- 2. The board ---------- */
+.clay-overlay .game-win, .clay-overlay.max { background: #c4915f; }
 .clay-page {
-  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; container-type: inline-size; outline: none;
-  color: #fff4ea; font: 400 1.08rem/1.62 "Shantell Sans", "Source Sans 3", sans-serif;
-  scrollbar-color: #2f9f98 #6d321a;
-  /* Little iron specks in the clay */
+  flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; container-type: inline-size; outline: none;
+  color: #33233f; font: 400 1.06rem/1.6 "Shantell Sans", "Source Sans 3", sans-serif;
+  scrollbar-color: #a06bd0 #ead9c4;
+  background: #c4915f url("../images/ceramics/cork.jpg") 0 0 / 420px local;
+}
+.clay-page:focus-visible { box-shadow: inset 0 0 0 3px #7a3fb8; }
+/* Checked paper trim around the edge, like a school bulletin board */
+.board {
+  --trim: 16px; position: relative; padding: 48px 36px 44px; min-height: 100%; box-sizing: border-box;
+  border: var(--trim) solid transparent;
+}
+.board::before {
+  content: ""; position: absolute; inset: calc(var(--trim) * -1); pointer-events: none; padding: var(--trim);
   background:
-    radial-gradient(circle, rgba(58, 22, 8, .55) 0 1.2px, transparent 1.8px) 0 0 / 83px 97px local,
-    radial-gradient(circle, rgba(58, 22, 8, .4) 0 1.8px, transparent 2.4px) 37px 21px / 131px 113px local,
-    radial-gradient(circle, rgba(255, 205, 165, .4) 0 1px, transparent 1.6px) 61px 53px / 109px 149px local,
-    #9b4c2c;
+    linear-gradient(rgba(214, 92, 160, .55) 50%, transparent 0) 0 0 / 16px 16px,
+    linear-gradient(90deg, rgba(214, 92, 160, .55) 50%, transparent 0) 0 0 / 16px 16px, #fdeaf4;
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 2px 3px rgba(60, 30, 5, .5)); z-index: 1;
 }
-.clay-page:focus-visible { box-shadow: inset 0 0 0 3px #8fe0d2; }
 .clay-page p { margin: 0; }
-.clay-page p + p { margin-top: .85em; }
-.clay-page h2, .clay-page h3 { padding: 0; border: 0; font-family: "Chango", "Arial Black", sans-serif; font-weight: 400; letter-spacing: 0; text-wrap: balance; }
-.clay-page h3 { margin: 0 0 .6em; font-size: 1.3rem; line-height: 1.25; }
+.clay-page p + p { margin-top: .8em; }
+.clay-page h2 { margin: 0; padding: 0; border: 0; }
+.clay-page h3 { margin: 0 0 .5em; padding: 0; border: 0; font: 400 1.45rem/1.25 "Permanent Marker", "Caveat", cursive; letter-spacing: 0; text-wrap: balance; }
 
-.clay-head {
-  position: relative; padding: 26px 20px 12px; text-align: center;
-  background: linear-gradient(#a5ebdd, #45b9af 75%, #2f9f98);
+/* Scraps of patterned paper, CDs and stickers tucked around */
+.scrap { position: absolute; box-shadow: 0 2px 5px rgba(60, 30, 5, .4); }
+.s1 { left: -8%; top: 26px; width: 34%; height: 190px; transform: rotate(-5deg);
+  background: linear-gradient(rgba(120, 175, 40, .5) 50%, transparent 0) 0 0 / 22px 22px, linear-gradient(90deg, rgba(120, 175, 40, .5) 50%, transparent 0) 0 0 / 22px 22px, #f1f9d2; }
+.s2 { right: -7%; bottom: -20px; width: 36%; height: 200px; transform: rotate(4deg);
+  background: radial-gradient(circle, #fff 0 4px, transparent 4.6px) 0 0 / 26px 26px, radial-gradient(circle, #fff 0 4px, transparent 4.6px) 13px 13px / 26px 26px, #9a6ad6; }
+.s3 { right: -4%; bottom: 8px; width: 74%; height: 150px; transform: rotate(5deg);
+  background: linear-gradient(rgba(122, 63, 184, .4) 50%, transparent 0) 0 0 / 20px 20px, linear-gradient(90deg, rgba(122, 63, 184, .4) 50%, transparent 0) 0 0 / 20px 20px, #f0e4fb; }
+.cd {
+  position: absolute; width: 124px; aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle, #b98a5c 0 8%, rgba(255, 255, 255, .85) 8.5% 10%, rgba(225, 225, 235, .75) 10.5% 18%, rgba(140, 140, 160, .8) 18.5% 19.5%, transparent 20%),
+    conic-gradient(from 25deg, #e9e9ef, #ffc9e6 8%, #fff3b8 13%, #bff3e0 18%, #c9d4ff 24%, #dcdce4 32%, #f6f6fa 48%, #ffd0ea 57%, #fff5c4 62%, #c4f2e6 67%, #cdd3ff 73%, #d5d5de 82%, #e9e9ef);
+  box-shadow: 0 0 0 1px rgba(110, 100, 130, .5), 0 4px 8px rgba(60, 30, 5, .45);
 }
-.clay-head h2 { margin: 0; font-size: 3.2rem; line-height: 1.15; color: #a8532f; filter: url(#wet-glaze) drop-shadow(0 3px 2px rgba(10, 70, 66, .45)); }
-/* The drips */
-.clay-head::after {
-  content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 64px; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='64'%3E%3Cpath d='M0 0H520V12C506 12 506 22 494 22S480 12 466 13 452 50 438 50 426 16 408 14 388 28 374 28 362 13 342 13 326 60 311 60 298 15 280 13 262 34 248 34 236 12 216 12 200 24 188 24 176 13 158 14 142 54 127 54 114 15 96 13 78 30 64 30 52 12 34 12 14 12 0 12Z' fill='%232f9f98'/%3E%3Cg fill='none' stroke='%23c8fff5' stroke-width='4' stroke-linecap='round' opacity='.75'%3E%3Cpath d='M121 26v16M305 28v20M432 24v14M243 18v6M59 16v5'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 520px 64px repeat-x;
-  filter: drop-shadow(0 4px 2px rgba(60, 20, 5, .45));
-}
-.clay-inner { max-width: 1060px; margin: 0 auto; padding: 84px 24px 40px; }
-.clay-lede { font-size: 1.3rem; line-height: 1.5; max-width: 34em; text-wrap: pretty; }
-.clay-page .clay-lede { margin: 0 auto 30px; text-align: center; }
+.c1 { right: 1%; top: 8px; } .c2 { right: 4%; bottom: 44px; }
+.stickers { position: absolute; filter: drop-shadow(0 1px 1.5px rgba(60, 30, 5, .5)); }
+.sticker-shapes { position: absolute; }
 
-/* Panels dipped in glaze: a bare clay edge, then a shiny pool of color */
-.clay-story { display: grid; gap: 22px; margin: 38px 0; align-items: start; }
-.glazed {
-  padding: 24px 24px 26px; color: var(--ink); border: 5px solid #c97a50;
-  border-radius: 30px 24px 34px 26px / 26px 34px 24px 32px;
-  background: var(--glaze);
-  box-shadow: inset 0 0 22px var(--pool), inset 6px 7px 0 -3px rgba(255, 255, 255, .65), 0 7px 0 #6d321a, 0 14px 18px rgba(50, 15, 0, .35);
+/* Pink poster with the title */
+.board-top { position: relative; padding: 14px 0 18px; }
+.poster {
+  position: relative; max-width: 610px; margin: 0 auto; padding: 34px 40px 32px; text-align: center; font-size: 1.16rem; line-height: 1.55;
+  background: linear-gradient(100deg, rgba(255, 255, 255, .22), transparent 40%), #ff9bcb; color: #3f0d2d; transform: rotate(-.8deg);
+  box-shadow: 0 5px 14px rgba(60, 30, 5, .45);
 }
-.celadon { --glaze: #d3efe1; --pool: #6fbfa5; --ink: #123c33; }
-.butter { --glaze: #ffe39a; --pool: #e3a02c; --ink: #4a2a00; }
+.poster .stickers { width: 92px; right: -34px; bottom: -30px; }
+.poster::before, .poster::after, .notebook::before, .card-note::before {
+  content: ""; position: absolute; width: 96px; height: 27px; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .5) 0 7px, transparent 7px 14px), rgba(150, 105, 220, .72);
+  clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 3% 100%, 97% 100%, 100% 80%, 97% 60%, 100% 40%, 97% 20%, 100% 0);
+}
+.poster::before { left: -30px; top: 2px; transform: rotate(-38deg); }
+.poster::after { right: -30px; top: 2px; transform: rotate(38deg); }
+/* Title letters cut out of magazines */
+.cutouts { display: flex; justify-content: center; align-items: center; gap: 6px; margin-bottom: 22px; }
+.cutouts i { font-style: normal; display: grid; place-items: center; width: 66px; height: 78px; font-size: 3.1rem; line-height: 1; box-shadow: 0 3px 5px rgba(63, 13, 45, .45); }
+.cutouts i:nth-child(1) { background: #201a2b; color: #fff; font-family: "Abril Fatface", serif; transform: rotate(-6deg); clip-path: polygon(3% 4%, 98% 0, 100% 95%, 0 100%); }
+.cutouts i:nth-child(2) { background: #ffe14d; color: #5a1f9c; font-family: "Shrikhand", serif; transform: translateY(6px) rotate(5deg); margin-right: 20px; }
+.cutouts i:nth-child(3) { background: #7a3fb8; color: #ffe9f5; font-family: "Bowlby One", sans-serif; transform: rotate(4deg); clip-path: polygon(0 0, 96% 4%, 100% 100%, 5% 96%); }
+.cutouts i:nth-child(4) { background: repeating-linear-gradient(#fff 0 9px, #dfeaff 9px 10px); color: #c81f6e; font-family: "Special Elite", monospace; transform: translateY(5px) rotate(-7deg); padding-top: 6px; box-sizing: border-box; }
+.cutouts i:nth-child(5) { background: #b9e04a; color: #201a2b; font-family: "Abril Fatface", serif; transform: rotate(6deg); }
 
 /* ---------- 3. The pictures ---------- */
-.clay-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.clay-piece { margin: 0; }
-.clay-piece img, .clay-stand-in {
-  display: block; width: 100%; aspect-ratio: 1; object-fit: cover; box-sizing: border-box; border: 5px solid #c97a50;
-  border-radius: 26px 20px 28px 22px / 22px 28px 20px 26px;
-  box-shadow: 0 6px 0 #6d321a, 0 12px 16px rgba(50, 15, 0, .35);
+.clay-gallery { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px 18px; margin-top: 34px; }
+.clay-piece {
+  position: relative; margin: 0; padding: 9px 9px 34px; background: #fffdf8; box-shadow: 0 4px 10px rgba(60, 30, 5, .45);
+  transform: rotate(var(--tilt)) translateY(var(--drop, 0)); transition: transform .2s ease;
 }
-.clay-piece:nth-child(even) img, .clay-piece:nth-child(even) .clay-stand-in { border-radius: 20px 28px 22px 26px / 28px 20px 26px 22px; }
-.clay-stand-in {
-  display: grid; place-items: center; font-size: 4rem; line-height: 1;
-  background: radial-gradient(ellipse 34% 16% at 28% 14%, rgba(255, 255, 255, .8), transparent), radial-gradient(circle at 50% 40%, var(--a), var(--b));
+.clay-piece:hover { transform: rotate(0) translateY(var(--drop, 0)) scale(1.06); z-index: 2; }
+.clay-piece img, .clay-stand-in { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.clay-stand-in { display: grid; place-items: center; font-size: 3.8rem; line-height: 1; background: var(--back); box-shadow: inset 0 0 14px rgba(60, 30, 60, .2); }
+.clay-piece figcaption { position: absolute; left: 8px; right: 8px; bottom: 5px; text-align: center; font: 700 1.15rem/1.2 "Caveat", cursive; }
+/* Pushpins */
+.clay-piece::before, .sticky::before, .ticket::before {
+  content: ""; position: absolute; z-index: 1; left: calc(50% - 8px); top: -7px; width: 16px; height: 16px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0 9%, transparent 24%), radial-gradient(circle at 45% 42%, var(--pin, #e8408f) 0 38%, rgba(0, 0, 0, .28) 42%, var(--pin, #e8408f) 50%);
+  box-shadow: 3px 5px 4px rgba(40, 15, 0, .5);
 }
-.clay-piece:nth-child(4n+1) { --a: #7d9bff; --b: #2743ad; }
-.clay-piece:nth-child(4n+2) { --a: #ffe39a; --b: #e3a02c; }
-.clay-piece:nth-child(4n+3) { --a: #ffc2d6; --b: #d9628f; }
-.clay-piece:nth-child(4n) { --a: #c4f0dd; --b: #49a78c; }
-.clay-piece figcaption { margin-top: 12px; text-align: center; font-size: 1rem; line-height: 1.35; }
-.clay-page .clay-soon { margin-top: 22px; text-align: center; }
+.clay-piece:nth-child(4n+1) { --tilt: -4deg; --back: #cdbaf0; --pin: #e8408f; }
+.clay-piece:nth-child(4n+2) { --tilt: 2.5deg; --drop: 10px; --back: #ffe695; --pin: #7a3fb8; }
+.clay-piece:nth-child(4n+3) { --tilt: -1.5deg; --drop: -4px; --back: #ffbedb; --pin: #7fb52b; }
+.clay-piece:nth-child(4n) { --tilt: 4deg; --drop: 8px; --back: #d5ec96; --pin: #f0b41e; }
+.clay-piece:nth-child(n+5):nth-child(odd) { --tilt: 3deg; } .clay-piece:nth-child(n+5):nth-child(even) { --tilt: -3deg; }
+.clay-page .clay-soon { position: relative; margin-top: 34px; text-align: center; }
+.clay-soon span { display: inline-block; padding: 5px 16px; background: #fffdf8; font: 400 1rem/1.5 "Special Elite", monospace; transform: rotate(-1deg); box-shadow: 0 2px 5px rgba(60, 30, 5, .4); }
 
-/* ---------- 4. Glass ---------- */
-.glass {
-  padding: 28px 24px; border-radius: 26px; color: #f4f2ff; border: 1px solid rgba(255, 255, 255, .55);
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 110, 190, .75), transparent 38%),
-    radial-gradient(circle at 92% 20%, rgba(40, 190, 220, .6), transparent 40%),
-    radial-gradient(circle at 70% 105%, rgba(255, 150, 60, .55), transparent 40%),
-    #2a1a78;
-  box-shadow: inset 0 0 30px rgba(255, 255, 255, .22), 0 14px 26px rgba(50, 15, 0, .45);
+/* ---------- 4. Papers ---------- */
+.board-notes { position: relative; display: grid; gap: 34px; margin-top: 40px; }
+.notebook {
+  position: relative; padding: 34px 28px 30px 62px; transform: rotate(-.7deg); line-height: 30px;
+  background: linear-gradient(90deg, transparent 45px, #f08fb0 45px 47px, transparent 47px), repeating-linear-gradient(transparent 0 29px, #b9cdf0 29px 30px) 0 10px, #fffefa;
+  box-shadow: 0 5px 13px rgba(60, 30, 5, .45);
 }
-.glass h3 { text-shadow: 0 2px 6px rgba(20, 5, 70, .7); }
-.glass-lede { max-width: 44em; font-size: 1.15rem; text-shadow: 0 1px 4px rgba(20, 5, 70, .7); }
-.panes { display: grid; gap: 14px; margin-top: 22px; }
-.clay-page .pane {
-  margin: 0; padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .45);
-  background: linear-gradient(125deg, rgba(255, 255, 255, .16) 0 22%, transparent 22.5% 30%, rgba(255, 255, 255, .08) 30.5% 36%, transparent 36.5%), rgba(22, 10, 78, .62);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 6px 14px rgba(15, 4, 60, .35);
+.clay-page .notebook h3 { line-height: 30px; margin-bottom: 30px; color: #7a2fa0; }
+.clay-page .notebook p + p { margin-top: 30px; }
+.notebook::before { left: calc(50% - 48px); top: -13px; transform: rotate(-2deg); }
+.notebook::after { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 17px; background: radial-gradient(circle, #a87446 0 7px, rgba(90, 50, 20, .35) 7.5px 8px, transparent 8.5px) 0 30px / 17px 150px; }
+.side { position: relative; min-height: 400px; }
+.sticky {
+  position: relative; z-index: 2; padding: 30px 24px 26px; background: linear-gradient(170deg, #fff39a, #ffe45e); transform: rotate(2deg);
+  box-shadow: 0 6px 12px rgba(60, 30, 5, .42); --pin: #7a3fb8;
 }
-.pane b { font-weight: 700; }
-.m-dali { color: #ffcf5a; } .m-imagine { color: #8ff3ff; } .m-pma { color: #ffb3d4; } .m-barnes { color: #ffc08a; } .m-smk { color: #b9f5c9; }
-
-.clay-page .game-foot { margin-top: 28px; }
-.clay-overlay .game-foot button { color: #fff4ea; }
+.side .stickers { width: 128px; left: 2%; bottom: 14px; z-index: 1; }
+.museums { position: relative; margin-top: 46px; }
+.card-note { position: relative; max-width: 660px; margin: 0 auto; padding: 32px 32px 28px; text-align: center; font-size: 1.12rem; background: #7a3fb8; color: #fff; transform: rotate(.6deg); box-shadow: 0 5px 13px rgba(60, 30, 5, .45); }
+.card-note::before { left: calc(50% - 48px); top: -13px; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .5) 0 7px, transparent 7px 14px), rgba(255, 130, 190, .85); }
+/* Museum ticket stubs */
+.tickets { display: grid; gap: 28px 26px; margin-top: 34px; align-items: start; }
+.clay-page .ticket {
+  position: relative; margin: 0; padding: 24px 24px 20px 36px; background: linear-gradient(90deg, var(--stub) 0 14px, transparent 14px 20px, rgba(60, 30, 60, .35) 20px 21px, transparent 21px), #fff8ea;
+  transform: rotate(var(--tilt)); box-shadow: 0 4px 9px rgba(60, 30, 5, .42);
+}
+.ticket b { font: 400 1.1em/1.3 "Special Elite", monospace; color: var(--name); }
+.ticket:nth-child(1) { --tilt: -1.5deg; --stub: #f0b41e; --name: #8a4b00; --pin: #e8408f; }
+.ticket:nth-child(2) { --tilt: 1.2deg; --stub: #7a3fb8; --name: #6a2fa6; --pin: #7fb52b; }
+.ticket:nth-child(3) { --tilt: 1deg; --stub: #e8408f; --name: #b01a63; --pin: #7a3fb8; }
+.ticket:nth-child(4) { --tilt: -1deg; --stub: #7fb52b; --name: #40690a; --pin: #f0b41e; }
+.clay-page .game-foot { margin-top: 34px; }
+.clay-overlay .game-foot button { padding: 6px 14px; color: #5a1f9c; background: #fffdf8; box-shadow: 0 2px 5px rgba(60, 30, 5, .4); }
 
 /* Wider window */
 @container (min-width: 600px) {
   .clay-gallery { grid-template-columns: repeat(4, 1fr); }
-  .panes { grid-template-columns: 1fr 1fr; }
+  .board-notes { grid-template-columns: 1.75fr 1fr; gap: 28px; }
+  .tickets { grid-template-columns: 1fr 1fr; }
 }
-@container (min-width: 820px) {
-  .clay-head { padding-top: 40px; }
-  .clay-head h2 { font-size: 4.6rem; }
-  .clay-inner { padding: 96px 32px 56px; }
-  .clay-gallery { gap: 24px; }
-  .clay-stand-in { font-size: 5.6rem; }
-  .celadon { columns: 2; column-gap: 40px; }
-  .celadon h3 { column-span: all; }
-  .glazed { padding: 30px 32px 32px; }
-  .glass { padding: 38px 36px; }
+@container (min-width: 900px) {
+  .board { padding: 60px max(56px, calc(50% - 530px)) 60px; }
+  .cd { width: 168px; } .c1 { right: 3%; top: 0; }
+  .s1 { left: 0; width: 26%; height: 230px; } .s2 { right: 2%; width: 27%; }
+  .clay-gallery { gap: 38px 34px; } .clay-stand-in { font-size: 5.4rem; }
+  .clay-piece { padding: 12px 12px 42px; }
+  .board-notes { gap: 48px; } .notebook { padding-right: 40px; }
+  .sticky { padding: 40px 32px 38px; font-size: 1.22rem; } .sticky h3 { font-size: 1.7rem; }
+  .side .stickers { width: 160px; bottom: 30px; } .s3 { height: 170px; bottom: 24px; } .c2 { bottom: 66px; }
 }
-@media (max-width: 600px) {
-  .clay-inner { padding: 78px 16px 32px; }
-  .clay-lede { font-size: 1.15rem; }
-  .glazed, .glass { padding: 20px 18px 22px; }
+@container (max-width: 599px) {
+  .board { --trim: 10px; padding: 34px 16px 32px; }
+  .poster { padding: 30px 22px 28px; font-size: 1.08rem; }
+  .poster .stickers { width: 64px; right: -14px; bottom: -34px; }
+  .cutouts { gap: 4px; } .cutouts i { width: 48px; height: 58px; font-size: 2.3rem; } .cutouts i:nth-child(2) { margin-right: 10px; }
+  .poster::before { left: -20px; } .poster::after { right: -20px; }
+  .c1 { display: none; }
+  .notebook { padding: 34px 18px 30px 44px; background: linear-gradient(90deg, transparent 33px, #f08fb0 33px 35px, transparent 35px), repeating-linear-gradient(transparent 0 29px, #b9cdf0 29px 30px) 0 10px, #fffefa; }
+  .notebook::after { left: 8px; }
+  .side { min-height: 0; padding-bottom: 150px; }
+  .clay-soon span { padding: 5px 10px; font-size: .86rem; }
+  .s3 { height: 120px; } .cd { width: 110px; } .c2 { bottom: 12px; } .side .stickers { bottom: 0; }
+  .card-note { padding: 28px 20px 24px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .clay-button .clay-mud i, .clay-button .clay-word i { animation: none !important; }
-}
+@media (prefers-reduced-motion: reduce) { .clay-button, .clay-piece { transition: none; } }
