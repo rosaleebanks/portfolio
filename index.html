@@ -40,7 +40,7 @@
   <link rel="stylesheet" href="css/style.css?v=20261223f">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&text=avid%20gamer&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/gaming.css?v=20261224b">
-  <link rel="stylesheet" href="css/ceramics.css?v=20261224d">
+  <link rel="stylesheet" href="css/ceramics.css?v=20261224e">
   <script>
     /* Load the newest data.js and site.js every visit, so updates show right away. */
     ["data.js", "js/site.js", "js/gaming.js", "js/mud.js"].forEach(function (f) {
@@ -302,16 +302,23 @@
           <span class="scrap s1" aria-hidden="true"></span><span class="scrap s2" aria-hidden="true"></span>
           <span class="cd c1" aria-hidden="true"></span>
           <div class="poster">
+            <img class="clip k-star" src="images/ceramics/board/star.svg" alt="">
             <h2 id="clay-title"><span class="sr-only">My Art</span><span class="cutouts" aria-hidden="true"><i>M</i><i>y</i> <i>A</i><i>r</i><i>t</i></span></h2>
             <p>I don't get as many days to paint or make art as I used to, because I decided to do a PhD. But I have always really enjoyed ceramics, and I look forward to getting back into it one day.</p>
             <svg class="stickers" viewBox="0 0 100 100" aria-hidden="true"><use href="#st-star" x="6" y="8" width="30" height="30"/><use href="#st-heart" x="46" y="40" width="26" height="26"/><use href="#st-star" x="14" y="62" width="20" height="20"/></svg>
           </div>
         </div>
 
+        <!-- "my favorite" points at the first polaroid, so keep that project first in data.js -->
+        <div class="board-hints">
+          <p class="favorite"><span>my favorite!</span><img class="clip k-arrow" src="images/ceramics/board/arrow.svg" alt=""></p>
+          <p class="bubble">Click a photo for its story</p>
+        </div>
         <div class="clay-gallery trio" data-art="3"></div>
 
         <div class="board-notes">
           <section class="notebook">
+            <img class="clip k-paperclip" src="images/ceramics/board/paperclip.svg" alt=""><img class="clip k-moon" src="images/ceramics/board/moon.webp" alt="">
             <h3>My Journey With Clay</h3>
             <p>I first started working with clay as early as elementary school, in my art classes. From then on, I always signed up and took whatever art options were available.</p>
             <p>In high school, I managed to get out of taking math my senior year and take an extra art class instead. I was already enrolled in two other art classes, so I was basically in the art room for half of my school day. I just love ceramics, sculpture, and building things, and I got lots of time through my schedule to make awesome pieces.</p>
@@ -319,6 +326,7 @@
           </section>
           <div class="side">
             <section class="sticky">
+              <img class="clip k-bulb" src="images/ceramics/board/bulb.svg" alt="">
               <h3>What I'm Making Now</h3>
               <p>I dabble in DIYs here and there, and my most recent hobby is sewing. I'm not any good yet, but I'm learning.</p>
             </section>
@@ -331,6 +339,7 @@
 
         <section class="museums">
           <div class="card-note">
+            <img class="clip k-binder" src="images/ceramics/board/binder.svg" alt="">
             <h3>Art I Love to Look At</h3>
             <p>Looking at art is a time when I can truly release and let go of the noise, to appreciate and understand this thing that somebody else has made for us to look at. I think it's so cool.</p>
           </div>
@@ -342,6 +351,7 @@
           </div>
         </section>
         <p class="game-foot"><button type="button">&larr; Back to home</button></p>
+        <img class="clip k-camera" src="images/ceramics/board/camera.webp" alt="">
       </div>
       <!-- Foil stickers used around the board -->
       <svg width="0" height="0" class="sticker-shapes" aria-hidden="true">

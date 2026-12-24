@@ -152,7 +152,7 @@ function buildArt() {
   const side = odd => a.photos.map((ph, i) => i % 2 === odd ? print(ph, i) : "").join("");
   page.innerHTML = `
     <p class="art-back"><a href="index.html#ceramics">&larr; Back to my art board</a></p>
-    <div class="art-title"><h1>${fmt(a.title)}</h1><p>${fmt(a.made)}</p></div>
+    <div class="art-title"><img class="clip k-star" src="images/ceramics/board/star.svg" alt=""><h1>${fmt(a.title)}</h1><p>${fmt(a.made)}</p></div>
     <div class="art-columns${a.photos.length === 1 ? " solo" : ""}">
       <div>${side(0)}</div>
       <div><section class="statement" style="order:1">${a.story.map(t => `<p>${fmt(t)}</p>`).join("")}</section>${side(1)}</div>

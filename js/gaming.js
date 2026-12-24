@@ -10,7 +10,7 @@
         "&family=Cinzel+Decorative:wght@700&family=Fredoka:wght@700&family=Lilita+One&family=Limelight&family=Luckiest+Guy" +
         "&family=Orbitron:wght@900&family=Oswald:wght@700&family=Press+Start+2P&family=Rubik+Wet+Paint&family=Sigmar+One&family=Titan+One&family=VT323&family=Zen+Dots" },
     { hash: "#ceramics", button: "ceramics-button", overlay: "ceramics-overlay", title: "My Art | Rosalee Banks",
-      fonts: "family=Abril+Fatface&family=Bowlby+One&family=Permanent+Marker&family=Shantell+Sans:wght@400;600;700&family=Shrikhand&family=Special+Elite" }
+      fonts: "family=Abril+Fatface&family=Bowlby+One&family=Permanent+Marker&family=Shantell+Sans:wght@400;600;700&family=Shrikhand&family=Special+Elite&family=VT323" }
   ];
   const pageTitle = document.title;
   const root = document.documentElement;

@@ -74,7 +74,7 @@
   box-shadow: 0 5px 14px rgba(60, 30, 5, .45);
 }
 .poster .stickers { width: 92px; right: -34px; bottom: -30px; }
-.poster::before, .poster::after, .notebook::before, .card-note::before {
+.poster::before, .poster::after, .notebook::before {
   content: ""; position: absolute; width: 96px; height: 27px; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .5) 0 7px, transparent 7px 14px), rgba(150, 105, 220, .72);
   clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 3% 100%, 97% 100%, 100% 80%, 97% 60%, 100% 40%, 97% 20%, 100% 0);
 }
@@ -130,11 +130,12 @@
   position: relative; z-index: 2; padding: 30px 24px 26px; background: linear-gradient(170deg, #fff39a, #ffe45e); transform: rotate(2deg);
   box-shadow: 0 6px 12px rgba(60, 30, 5, .42); --pin: #7a3fb8;
 }
-.museums { position: relative; margin-top: 46px; }
-.card-note { position: relative; max-width: 660px; margin: 0 auto; padding: 32px 32px 28px; text-align: center; font-size: 1.12rem; background: #7a3fb8; color: #fff; transform: rotate(.6deg); box-shadow: 0 5px 13px rgba(60, 30, 5, .45); }
-.card-note::before { left: calc(50% - 48px); top: -13px; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .5) 0 7px, transparent 7px 14px), rgba(255, 130, 190, .85); }
+.museums { position: relative; margin-top: 66px; }
+.card-note { position: relative; z-index: 0; max-width: 660px; margin: 0 auto; padding: 32px 32px 28px; text-align: center; font-size: 1.12rem; background: #7a3fb8; color: #fff; transform: rotate(.6deg); box-shadow: 0 5px 13px rgba(60, 30, 5, .45); }
+/* Lace behind the card */
+.card-note::before { content: ""; position: absolute; inset: -20px; width: auto; height: auto; z-index: -1; clip-path: none; background: none; border: 24px solid transparent; border-image: url("../images/ceramics/board/lace.svg") 40 / 24px round; filter: drop-shadow(0 3px 4px rgba(50, 20, 0, .4)); }
 /* Museum ticket stubs */
-.tickets { display: grid; gap: 28px 26px; margin-top: 34px; align-items: start; }
+.tickets { display: grid; gap: 28px 26px; margin-top: 52px; align-items: start; }
 .clay-page .ticket {
   position: relative; margin: 0; padding: 24px 24px 20px 36px; background: linear-gradient(90deg, var(--stub) 0 14px, transparent 14px 20px, rgba(60, 30, 60, .35) 20px 21px, transparent 21px), #fff8ea;
   transform: rotate(var(--tilt)); box-shadow: 0 4px 9px rgba(60, 30, 5, .42);
@@ -145,7 +146,27 @@
 .ticket:nth-child(3) { --tilt: 1deg; --stub: #e8408f; --name: #b01a63; --pin: #7a3fb8; }
 .ticket:nth-child(4) { --tilt: -1deg; --stub: #7fb52b; --name: #40690a; --pin: #f0b41e; }
 .clay-page .game-foot { margin-top: 34px; }
+.board:has(.k-camera) { padding-bottom: 130px; }
 .clay-overlay .game-foot button { padding: 6px 14px; color: #5a1f9c; background: #fffdf8; box-shadow: 0 2px 5px rgba(60, 30, 5, .4); }
+
+/* Clip art around the board (images/ceramics/board) */
+.clip { position: absolute; z-index: 2; height: auto; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(50, 20, 0, .45)); }
+.k-star { width: 84px; left: -36px; bottom: -34px; transform: rotate(-12deg); }
+.k-paperclip { width: 26px; right: 14px; top: -34px; transform: rotate(8deg); }
+.k-moon { width: 116px; right: -30px; bottom: -44px; transform: rotate(9deg); }
+.k-bulb { width: 62px; right: -18px; bottom: -34px; transform: rotate(14deg); }
+.k-binder { width: 58px; left: calc(50% - 29px); top: -30px; }
+.k-camera { width: 150px; right: 26px; bottom: 22px; transform: rotate(-7deg); }
+.board-hints { position: relative; display: grid; justify-content: center; margin-top: 24px; }
+.favorite { display: none; }
+/* Pixel speech bubble */
+.clay-page .bubble {
+  --px: 4px; position: relative; margin: 0; padding: 7px 18px 8px; background: #ff9bcb; color: #2a1238; font: 400 1.4rem/1.15 "VT323", monospace;
+  box-shadow: 0 calc(var(--px) * -1) 0 #2a1238, 0 var(--px) 0 #2a1238, calc(var(--px) * -1) 0 0 #2a1238, var(--px) 0 0 #2a1238,
+    inset 0 calc(var(--px) * -1) 0 #ea6aa8, inset var(--px) var(--px) 0 #ffd3e8;
+}
+.bubble::after { content: ""; position: absolute; left: 34px; top: 100%; width: 12px; height: 16px;
+  background: linear-gradient(#ea6aa8 0 0) 4px 0 / 8px 4px no-repeat, linear-gradient(#ff9bcb 0 0) 4px 4px / 4px 4px no-repeat, linear-gradient(#2a1238 0 0) 0 0 / 4px 12px no-repeat, linear-gradient(#2a1238 0 0) 8px 4px / 4px 4px no-repeat, linear-gradient(#2a1238 0 0) 4px 8px / 4px 4px no-repeat; }
 
 /* ---------- 5. A project's own page (art.html) ---------- */
 .art-page { padding: 0; overflow: visible; background-attachment: scroll; }
@@ -153,6 +174,7 @@
 .art-back a { display: inline-block; padding: 6px 14px; background: #fffdf8; color: #5a1f9c; box-shadow: 0 2px 5px rgba(60, 30, 5, .4); }
 .art-title { position: relative; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 26px auto 40px; padding: 22px 38px 20px; text-align: center; background: linear-gradient(100deg, rgba(255, 255, 255, .22), transparent 40%), #ff9bcb; color: #3f0d2d; transform: rotate(-.8deg); box-shadow: 0 5px 14px rgba(60, 30, 5, .45); }
 .art-title::before { content: ""; position: absolute; left: calc(50% - 48px); top: -14px; width: 96px; height: 27px; transform: rotate(-2deg); background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .5) 0 7px, transparent 7px 14px), rgba(150, 105, 220, .72); }
+.art-title .k-star { width: 66px; left: -34px; bottom: -28px; }
 .art-title h1 { margin: 0; font: 400 2.1rem/1.2 "Permanent Marker", "Caveat", cursive; letter-spacing: 0; text-wrap: balance; }
 .art-title p { margin-top: 6px; font: 400 1.05rem/1.4 "Special Elite", monospace; }
 .art-columns, .art-columns > div { display: flex; flex-direction: column; gap: 34px; }
@@ -170,8 +192,12 @@
 @container (min-width: 600px) {
   .clay-gallery { grid-template-columns: repeat(3, 1fr); }
   .clay-gallery.one { grid-template-columns: 1fr; margin: 30px 6% 0; z-index: 1; }
-  .board-notes { grid-template-columns: 1.75fr 1fr; gap: 28px; }
+  .board-notes { grid-template-columns: 1.3fr 1fr; gap: 28px; }
   .tickets { grid-template-columns: 1fr 1fr; }
+  .board-hints { grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .clay-page .favorite { display: flex; align-items: flex-start; justify-self: end; margin: 0 14% -18px 0; color: #33233f; font: 700 1.6rem/1.2 "Caveat", cursive; white-space: nowrap; }
+  .favorite span { padding: 1px 12px 3px; background: #fffdf8; transform: rotate(-4deg); box-shadow: 0 2px 5px rgba(60, 30, 5, .4); }
+  .favorite .clip { position: static; width: 44px; margin: 8px 0 0 4px; }
   .clay-gallery.art-next { grid-template-columns: repeat(4, 1fr); }
   .art-columns { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
   .art-columns > div { display: flex; }
@@ -184,8 +210,10 @@
   .s1 { left: 0; width: 26%; height: 230px; } .s2 { right: 2%; width: 27%; }
   .clay-gallery { gap: 38px 34px; }
   .clay-piece { padding: 12px 12px 10px; } .clay-name { font-size: 1.45rem; }
+  .k-paperclip { width: 34px; right: 30px; top: -26px; } .clay-page .favorite { margin-right: 36%; }
+  .k-star { width: 112px; left: -52px; bottom: -48px; } .k-moon { width: 168px; right: 26px; bottom: 16px; } .k-bulb { width: 84px; } .k-camera { width: 210px; right: max(70px, calc(50% - 500px)); }
   .art-title h1 { font-size: 2.7rem; } .art-columns, .art-columns > div { gap: 44px; }
-  .board-notes { gap: 48px; } .notebook { padding-right: 40px; }
+  .board-notes { grid-template-columns: 1.75fr 1fr; gap: 48px; } .notebook { padding-right: 40px; }
   .sticky { padding: 40px 32px 38px; font-size: 1.22rem; } .sticky h3 { font-size: 1.7rem; }
   .s3 { height: 210px; }
 }
@@ -196,6 +224,8 @@
   .cutouts { gap: 4px; } .cutouts i { width: 48px; height: 58px; font-size: 2.3rem; } .cutouts i:nth-child(2) { margin-right: 10px; }
   .poster::before { left: -20px; } .poster::after { right: -20px; }
   .c1 { display: none; }
+  .k-star { width: 60px; left: -14px; bottom: -34px; } .k-moon { width: 96px; right: -12px; bottom: -62px; } .k-camera { width: 122px; right: 14px; }
+  .card-note { margin: 0 14px; }
   .notebook { padding: 34px 18px 30px 44px; background: linear-gradient(90deg, transparent 33px, #f08fb0 33px 35px, transparent 35px), repeating-linear-gradient(transparent 0 29px, #b9cdf0 29px 30px) 0 10px, #fffefa; }
   .notebook::after { left: 8px; }
   .clay-gallery.trio .clay-piece:first-child, .clay-gallery.one { grid-column: 1 / -1; }
