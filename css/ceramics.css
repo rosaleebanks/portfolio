@@ -152,22 +152,10 @@
 /* Clip art around the board (images/ceramics/board) */
 .clip { position: absolute; z-index: 2; height: auto; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(50, 20, 0, .45)); }
 .k-star { width: 84px; left: -36px; bottom: -34px; transform: rotate(-12deg); }
-.k-paperclip { width: 26px; right: 14px; top: -34px; transform: rotate(8deg); }
-.k-moon { width: 116px; right: -30px; bottom: -44px; transform: rotate(9deg); }
 .k-bulb { width: 62px; right: -18px; bottom: -34px; transform: rotate(14deg); }
-.k-binder { width: 58px; left: calc(50% - 29px); top: -30px; }
 .k-camera { width: 150px; right: 26px; bottom: 22px; transform: rotate(-7deg); }
-.board-hints { position: relative; display: grid; justify-content: center; margin-top: 24px; }
+.k-pennant { position: relative; width: 78%; margin: 0 auto; transform: rotate(-5deg); }
 .favorite { display: none; }
-/* Pixel speech bubble */
-.clay-page .bubble {
-  --px: 4px; position: relative; margin: 0; padding: 7px 18px 8px; background: #ff9bcb; color: #2a1238; font: 400 1.4rem/1.15 "VT323", monospace;
-  box-shadow: 0 calc(var(--px) * -1) 0 #2a1238, 0 var(--px) 0 #2a1238, calc(var(--px) * -1) 0 0 #2a1238, var(--px) 0 0 #2a1238,
-    inset 0 calc(var(--px) * -1) 0 #ea6aa8, inset var(--px) var(--px) 0 #ffd3e8;
-}
-.bubble::after { content: ""; position: absolute; left: 34px; top: 100%; width: 12px; height: 16px;
-  background: linear-gradient(#ea6aa8 0 0) 4px 0 / 8px 4px no-repeat, linear-gradient(#ff9bcb 0 0) 4px 4px / 4px 4px no-repeat, linear-gradient(#2a1238 0 0) 0 0 / 4px 12px no-repeat, linear-gradient(#2a1238 0 0) 8px 4px / 4px 4px no-repeat, linear-gradient(#2a1238 0 0) 4px 8px / 4px 4px no-repeat; }
-
 /* ---------- 5. A project's own page (art.html) ---------- */
 .art-page { padding: 0; overflow: visible; background-attachment: scroll; }
 .art-page .board { min-height: 80vh; padding-top: 34px; }
@@ -194,8 +182,10 @@
   .clay-gallery.one { grid-template-columns: 1fr; margin: 30px 6% 0; z-index: 1; }
   .board-notes { grid-template-columns: 1.3fr 1fr; gap: 28px; }
   .tickets { grid-template-columns: 1fr 1fr; }
-  .board-hints { grid-template-columns: 1fr auto 1fr; align-items: center; }
-  .clay-page .favorite { display: flex; align-items: flex-start; justify-self: end; margin: 0 14% -18px 0; color: #33233f; font: 700 1.6rem/1.2 "Caveat", cursive; white-space: nowrap; }
+  .s3 { height: 190px; }
+  .k-pennant { position: absolute; width: 44%; right: -8px; bottom: 62px; transform: rotate(-8deg); }
+  .board-hints { width: 33%; margin-top: 24px; }
+  .clay-page .favorite { display: flex; align-items: flex-start; justify-content: center; margin: 0 0 -18px; color: #33233f; font: 700 1.6rem/1.2 "Caveat", cursive; white-space: nowrap; }
   .favorite span { padding: 1px 12px 3px; background: #fffdf8; transform: rotate(-4deg); box-shadow: 0 2px 5px rgba(60, 30, 5, .4); }
   .favorite .clip { position: static; width: 44px; margin: 8px 0 0 4px; }
   .clay-gallery.art-next { grid-template-columns: repeat(4, 1fr); }
@@ -210,8 +200,9 @@
   .s1 { left: 0; width: 26%; height: 230px; } .s2 { right: 2%; width: 27%; }
   .clay-gallery { gap: 38px 34px; }
   .clay-piece { padding: 12px 12px 10px; } .clay-name { font-size: 1.45rem; }
-  .k-paperclip { width: 34px; right: 30px; top: -26px; } .clay-page .favorite { margin-right: 36%; }
-  .k-star { width: 112px; left: -52px; bottom: -48px; } .k-moon { width: 168px; right: 26px; bottom: 16px; } .k-bulb { width: 84px; } .k-camera { width: 210px; right: max(70px, calc(50% - 500px)); }
+
+  .k-pennant { width: 33%; left: 24%; right: auto; bottom: 14px; transform: rotate(-4deg); }
+  .k-star { width: 112px; left: -52px; bottom: -48px; } .k-bulb { width: 84px; } .k-camera { width: 210px; right: max(70px, calc(50% - 500px)); }
   .art-title h1 { font-size: 2.7rem; } .art-columns, .art-columns > div { gap: 44px; }
   .board-notes { grid-template-columns: 1.75fr 1fr; gap: 48px; } .notebook { padding-right: 40px; }
   .sticky { padding: 40px 32px 38px; font-size: 1.22rem; } .sticky h3 { font-size: 1.7rem; }
@@ -224,7 +215,7 @@
   .cutouts { gap: 4px; } .cutouts i { width: 48px; height: 58px; font-size: 2.3rem; } .cutouts i:nth-child(2) { margin-right: 10px; }
   .poster::before { left: -20px; } .poster::after { right: -20px; }
   .c1 { display: none; }
-  .k-star { width: 60px; left: -14px; bottom: -34px; } .k-moon { width: 96px; right: -12px; bottom: -62px; } .k-camera { width: 122px; right: 14px; }
+  .k-star { width: 60px; left: -14px; bottom: -34px; } .k-camera { width: 122px; right: 14px; }
   .card-note { margin: 0 14px; }
   .notebook { padding: 34px 18px 30px 44px; background: linear-gradient(90deg, transparent 33px, #f08fb0 33px 35px, transparent 35px), repeating-linear-gradient(transparent 0 29px, #b9cdf0 29px 30px) 0 10px, #fffefa; }
   .notebook::after { left: 8px; }
