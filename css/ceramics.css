@@ -1,0 +1,158 @@
+/* ==========================================================
+   SECRET CLAY STUDIO (Home page)
+   1. The "ceramics" button: a lump of mud that grows into the word
+   2. The page inside the pop-up: shiny glaze over raw clay
+   3. The pictures
+   4. The glass section about museums
+   The window frame itself is shared with css/gaming.css.
+   ========================================================== */
+.clay-filters { position: absolute; }
+
+/* ---------- 1. The button ---------- */
+.clay-button:hover, .clay-button:focus-visible { z-index: 2; }
+.clay-button:hover .sneaky-face, .clay-button:focus-visible .sneaky-face {
+  margin: 0; padding: 0; color: transparent; font: inherit; background: none; box-shadow: none; animation: none; transform: none; vertical-align: baseline;
+}
+.clay-lump {
+  position: absolute; left: -14px; top: 50%; translate: 0 -50%; visibility: hidden;
+  font: 400 2.05rem/1.2 "Chango", "Arial Black", sans-serif; letter-spacing: .05em; white-space: nowrap;
+}
+.clay-button:hover .clay-lump, .clay-button:focus-visible .clay-lump { visibility: visible; }
+.clay-lump i { display: block; padding: 6px 14px 10px; font-style: normal; }
+.clay-mud { display: block; filter: url(#wet-mud) drop-shadow(0 5px 5px rgba(60, 25, 10, .4)); }
+.clay-mud i { color: #7a4327; -webkit-text-stroke: 15px #7a4327; stroke-linejoin: round; }
+.clay-word { position: absolute; inset: 0; filter: url(#wet-glaze); }
+.clay-word i {
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(#8fe0d2 0 30%, #3fb3ab 58%, #e9a77c 66%);
+  background-size: 100% 100%;
+}
+.clay-button:hover .clay-mud i, .clay-button:focus-visible .clay-mud i { animation: mud-grow .55s cubic-bezier(.3, 1.4, .5, 1) both; }
+.clay-button:hover .clay-word i, .clay-button:focus-visible .clay-word i { animation: word-rise .5s .22s ease-out both, glaze-pour .7s .5s ease-in-out both; }
+.clay-button:active .clay-lump { transform: scale(1.04, .88); }
+@keyframes mud-grow {
+  0% { transform: scale(.08, .3); filter: blur(5px); }
+  45% { transform: scale(.55, 1.25); filter: blur(5px); }
+  100% { transform: none; filter: blur(0); }
+}
+@keyframes word-rise { from { opacity: 0; filter: blur(5px); transform: translateY(5px) scale(.94); } to { opacity: 1; filter: blur(0); transform: none; } }
+/* Starts as bare clay, then the glaze runs down the letters */
+@keyframes glaze-pour {
+  from { background-image: linear-gradient(#e9a77c, #e9a77c); background-size: 100% 100%; }
+  1% { background-image: linear-gradient(#8fe0d2 0 10%, #3fb3ab 19%, #e9a77c 22%); background-size: 100% 300%; background-position: 0 100%; }
+  to { background-image: linear-gradient(#8fe0d2 0 10%, #3fb3ab 19%, #e9a77c 22%); background-size: 100% 300%; background-position: 0 0; }
+}
+
+/* ---------- 2. The page: glaze poured over raw clay ---------- */
+.clay-overlay .game-win, .clay-overlay.max { background: #8f4527; }
+.clay-page {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; container-type: inline-size; outline: none;
+  color: #fff4ea; font: 400 1.08rem/1.62 "Shantell Sans", "Source Sans 3", sans-serif;
+  scrollbar-color: #2f9f98 #6d321a;
+  /* Little iron specks in the clay */
+  background:
+    radial-gradient(circle, rgba(58, 22, 8, .55) 0 1.2px, transparent 1.8px) 0 0 / 83px 97px local,
+    radial-gradient(circle, rgba(58, 22, 8, .4) 0 1.8px, transparent 2.4px) 37px 21px / 131px 113px local,
+    radial-gradient(circle, rgba(255, 205, 165, .4) 0 1px, transparent 1.6px) 61px 53px / 109px 149px local,
+    #9b4c2c;
+}
+.clay-page:focus-visible { box-shadow: inset 0 0 0 3px #8fe0d2; }
+.clay-page p { margin: 0; }
+.clay-page p + p { margin-top: .85em; }
+.clay-page h2, .clay-page h3 { padding: 0; border: 0; font-family: "Chango", "Arial Black", sans-serif; font-weight: 400; letter-spacing: 0; text-wrap: balance; }
+.clay-page h3 { margin: 0 0 .6em; font-size: 1.3rem; line-height: 1.25; }
+
+.clay-head {
+  position: relative; padding: 26px 20px 12px; text-align: center;
+  background: linear-gradient(#a5ebdd, #45b9af 75%, #2f9f98);
+}
+.clay-head h2 { margin: 0; font-size: 3.2rem; line-height: 1.15; color: #a8532f; filter: url(#wet-glaze) drop-shadow(0 3px 2px rgba(10, 70, 66, .45)); }
+/* The drips */
+.clay-head::after {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 64px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='64'%3E%3Cpath d='M0 0H520V12C506 12 506 22 494 22S480 12 466 13 452 50 438 50 426 16 408 14 388 28 374 28 362 13 342 13 326 60 311 60 298 15 280 13 262 34 248 34 236 12 216 12 200 24 188 24 176 13 158 14 142 54 127 54 114 15 96 13 78 30 64 30 52 12 34 12 14 12 0 12Z' fill='%232f9f98'/%3E%3Cg fill='none' stroke='%23c8fff5' stroke-width='4' stroke-linecap='round' opacity='.75'%3E%3Cpath d='M121 26v16M305 28v20M432 24v14M243 18v6M59 16v5'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 520px 64px repeat-x;
+  filter: drop-shadow(0 4px 2px rgba(60, 20, 5, .45));
+}
+.clay-inner { max-width: 1060px; margin: 0 auto; padding: 84px 24px 40px; }
+.clay-lede { font-size: 1.3rem; line-height: 1.5; max-width: 34em; text-wrap: pretty; }
+.clay-page .clay-lede { margin: 0 auto 30px; text-align: center; }
+
+/* Panels dipped in glaze: a bare clay edge, then a shiny pool of color */
+.clay-story { display: grid; gap: 22px; margin: 38px 0; align-items: start; }
+.glazed {
+  padding: 24px 24px 26px; color: var(--ink); border: 5px solid #c97a50;
+  border-radius: 30px 24px 34px 26px / 26px 34px 24px 32px;
+  background: var(--glaze);
+  box-shadow: inset 0 0 22px var(--pool), inset 6px 7px 0 -3px rgba(255, 255, 255, .65), 0 7px 0 #6d321a, 0 14px 18px rgba(50, 15, 0, .35);
+}
+.celadon { --glaze: #d3efe1; --pool: #6fbfa5; --ink: #123c33; }
+.butter { --glaze: #ffe39a; --pool: #e3a02c; --ink: #4a2a00; }
+
+/* ---------- 3. The pictures ---------- */
+.clay-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.clay-piece { margin: 0; }
+.clay-piece img, .clay-stand-in {
+  display: block; width: 100%; aspect-ratio: 1; object-fit: cover; box-sizing: border-box; border: 5px solid #c97a50;
+  border-radius: 26px 20px 28px 22px / 22px 28px 20px 26px;
+  box-shadow: 0 6px 0 #6d321a, 0 12px 16px rgba(50, 15, 0, .35);
+}
+.clay-piece:nth-child(even) img, .clay-piece:nth-child(even) .clay-stand-in { border-radius: 20px 28px 22px 26px / 28px 20px 26px 22px; }
+.clay-stand-in {
+  display: grid; place-items: center; font-size: 4rem; line-height: 1;
+  background: radial-gradient(ellipse 34% 16% at 28% 14%, rgba(255, 255, 255, .8), transparent), radial-gradient(circle at 50% 40%, var(--a), var(--b));
+}
+.clay-piece:nth-child(4n+1) { --a: #7d9bff; --b: #2743ad; }
+.clay-piece:nth-child(4n+2) { --a: #ffe39a; --b: #e3a02c; }
+.clay-piece:nth-child(4n+3) { --a: #ffc2d6; --b: #d9628f; }
+.clay-piece:nth-child(4n) { --a: #c4f0dd; --b: #49a78c; }
+.clay-piece figcaption { margin-top: 12px; text-align: center; font-size: 1rem; line-height: 1.35; }
+.clay-page .clay-soon { margin-top: 22px; text-align: center; }
+
+/* ---------- 4. Glass ---------- */
+.glass {
+  padding: 28px 24px; border-radius: 26px; color: #f4f2ff; border: 1px solid rgba(255, 255, 255, .55);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 110, 190, .75), transparent 38%),
+    radial-gradient(circle at 92% 20%, rgba(40, 190, 220, .6), transparent 40%),
+    radial-gradient(circle at 70% 105%, rgba(255, 150, 60, .55), transparent 40%),
+    #2a1a78;
+  box-shadow: inset 0 0 30px rgba(255, 255, 255, .22), 0 14px 26px rgba(50, 15, 0, .45);
+}
+.glass h3 { text-shadow: 0 2px 6px rgba(20, 5, 70, .7); }
+.glass-lede { max-width: 44em; font-size: 1.15rem; text-shadow: 0 1px 4px rgba(20, 5, 70, .7); }
+.panes { display: grid; gap: 14px; margin-top: 22px; }
+.clay-page .pane {
+  margin: 0; padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .45);
+  background: linear-gradient(125deg, rgba(255, 255, 255, .16) 0 22%, transparent 22.5% 30%, rgba(255, 255, 255, .08) 30.5% 36%, transparent 36.5%), rgba(22, 10, 78, .62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 6px 14px rgba(15, 4, 60, .35);
+}
+.pane b { font-weight: 700; }
+.m-dali { color: #ffcf5a; } .m-imagine { color: #8ff3ff; } .m-pma { color: #ffb3d4; } .m-barnes { color: #ffc08a; } .m-smk { color: #b9f5c9; }
+
+.clay-page .game-foot { margin-top: 28px; }
+.clay-overlay .game-foot button { color: #fff4ea; }
+
+/* Wider window */
+@container (min-width: 600px) {
+  .clay-gallery { grid-template-columns: repeat(4, 1fr); }
+  .panes { grid-template-columns: 1fr 1fr; }
+}
+@container (min-width: 820px) {
+  .clay-head { padding-top: 40px; }
+  .clay-head h2 { font-size: 4.6rem; }
+  .clay-inner { padding: 96px 32px 56px; }
+  .clay-gallery { gap: 24px; }
+  .clay-stand-in { font-size: 5.6rem; }
+  .celadon { columns: 2; column-gap: 40px; }
+  .celadon h3 { column-span: all; }
+  .glazed { padding: 30px 32px 32px; }
+  .glass { padding: 38px 36px; }
+}
+@media (max-width: 600px) {
+  .clay-inner { padding: 78px 16px 32px; }
+  .clay-lede { font-size: 1.15rem; }
+  .glazed, .glass { padding: 20px 18px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clay-button .clay-mud i, .clay-button .clay-word i { animation: none !important; }
+}

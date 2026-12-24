@@ -21,6 +21,23 @@ const SITE = {
   photos: [
   ],
 
+  /* ---------- My art (the secret "ceramics" pop-up on the Home page) ----------
+     Each line is one picture. Until a photo is added, the emoji shows instead.
+     To add a photo: upload it to the images/ceramics folder, put its address
+     in image, and describe it in alt:
+     { emoji: "🏺", image: "images/ceramics/vase.jpg", alt: "Tall blue vase", caption: "Vase, 2019" },
+     caption is optional. Add or remove lines to change how many pictures there are. */
+  ceramics: [
+    { emoji: "🏺", image: "", alt: "", caption: "" },
+    { emoji: "🍵", image: "", alt: "", caption: "" },
+    { emoji: "🗿", image: "", alt: "", caption: "" },
+    { emoji: "🥣", image: "", alt: "", caption: "" },
+    { emoji: "🐚", image: "", alt: "", caption: "" },
+    { emoji: "🪴", image: "", alt: "", caption: "" },
+    { emoji: "🎨", image: "", alt: "", caption: "" },
+    { emoji: "🧵", image: "", alt: "", caption: "" }
+  ],
+
   /* ---------- My shops (Home page "Style" section) ----------
      Paste your shop web address between the quotes.
      A button only shows when it has a link. */

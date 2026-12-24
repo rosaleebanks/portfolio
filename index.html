@@ -39,7 +39,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Pacifico&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261223f">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&text=avid%20gamer&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/gaming.css?v=20261224a">
+  <link href="https://fonts.googleapis.com/css2?family=Chango&text=ceramis&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/gaming.css?v=20261224b">
+  <link rel="stylesheet" href="css/ceramics.css?v=20261224a">
   <script>
     /* Load the newest data.js and site.js every visit, so updates show right away. */
     ["data.js", "js/site.js", "js/gaming.js"].forEach(function (f) {
@@ -153,7 +155,7 @@
       <ul>
         <li>first-gen and proud</li>
         <li>community college to PhD</li>
-        <li>ceramics + 3D art lover</li>
+        <li><button type="button" class="sneaky clay-button" id="ceramics-button" aria-haspopup="dialog"><span class="sneaky-face">ceramics</span><span class="clay-lump" aria-hidden="true"><span class="clay-mud"><i>ceramics</i></span><span class="clay-word"><i>ceramics</i></span></span></button></li>
         <li><button type="button" class="sneaky" id="gamer-button" aria-haspopup="dialog"><span class="sneaky-coin" aria-hidden="true"></span><span class="sneaky-face">avid gamer</span></button></li>
         <li>always planning the next event</li>
         <li>thrift store treasure hunter</li>
@@ -279,6 +281,74 @@
             <p>I'm looking forward to trying the new <span class="nb"><span class="g g-winx">Winx Club: <b>Moonlight Quest</b></span>.</span></p>
           </section>
         </div>
+        <p class="game-foot"><button type="button">&larr; Back to home</button></p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===== Secret clay studio: opens from "ceramics" on the sticky note =====
+     Change the words here. The pictures are the "ceramics" list in data.js.
+     The look is in css/ceramics.css. -->
+<svg class="clay-filters" width="0" height="0" aria-hidden="true" focusable="false">
+  <!-- These two make flat shapes look like wet clay and shiny glaze -->
+  <filter id="wet-mud" x="-20%" y="-40%" width="140%" height="180%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="3"/>
+    <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="shape"/>
+    <feGaussianBlur in="shape" stdDeviation="2.4" result="soft"/>
+    <feSpecularLighting in="soft" surfaceScale="4" specularConstant=".55" specularExponent="14" lighting-color="#ffd9bd" result="light"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
+    <feComposite in="light" in2="shape" operator="in" result="shine"/>
+    <feComposite in="shape" in2="shine" operator="arithmetic" k2="1" k3="1"/>
+  </filter>
+  <filter id="wet-glaze" x="-10%" y="-30%" width="120%" height="170%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation=".9"/>
+    <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 12 -5" result="shape"/>
+    <feGaussianBlur in="shape" stdDeviation="1.5" result="soft"/>
+    <feSpecularLighting in="soft" surfaceScale="4" specularConstant=".9" specularExponent="26" lighting-color="#fff" result="light"><feDistantLight azimuth="235" elevation="45"/></feSpecularLighting>
+    <feComposite in="light" in2="shape" operator="in" result="shine"/>
+    <feComposite in="shape" in2="shine" operator="arithmetic" k2="1" k3="1"/>
+  </filter>
+</svg>
+<div class="game-overlay clay-overlay" id="ceramics-overlay" hidden>
+  <div class="game-win" role="dialog" aria-modal="true" aria-labelledby="clay-title" tabindex="-1">
+    <div class="game-bar">
+      <button type="button" class="gel gel-close" aria-label="Close" title="Close"><span aria-hidden="true">&times;</span></button>
+      <button type="button" class="gel gel-min" aria-label="Minimize" title="Minimize"><span aria-hidden="true">&minus;</span></button>
+      <button type="button" class="gel gel-max" aria-label="Maximize" title="Maximize"><span aria-hidden="true">+</span></button>
+      <span class="game-bar-title">rosalees_clay_studio.exe</span>
+    </div>
+    <div class="clay-page" tabindex="0" role="region" aria-label="My art, scroll to read more">
+      <div class="clay-head">
+        <h2 id="clay-title">My Art</h2>
+      </div>
+      <div class="clay-inner">
+        <p class="clay-lede">I don't get as many days to paint or make art as I used to, because I decided to do a PhD. But I have always really enjoyed ceramics, and I look forward to getting back into it one day.</p>
+
+        <div class="clay-gallery" id="clay-gallery"></div>
+        <p class="clay-soon" id="clay-soon" hidden>Photos of my own pieces are coming soon.</p>
+
+        <div class="clay-story">
+          <section class="glazed celadon">
+            <h3>My Journey With Clay</h3>
+            <p>I started working with clay in middle school, maybe even elementary school, in my art classes. I always loved it, and I did it whenever I had the opportunity to. When it came time to pick classes for a new school year, I always wanted to take whatever art options were available.</p>
+            <p>In high school, my parents weren't very involved in the classes I was taking, so I managed to not take math my senior year and take an extra art class instead. I was already enrolled in two other art classes, so I was basically in the art room for half of my school day. They were all taught by the same teacher, which was really cool, because I could really work on my art. I just loved ceramics, sculpture, and building things.</p>
+            <p>I did get the opportunity to take ceramics in college, and then COVID hit. Unfortunately, I haven't been able to get back into it since then. But hopefully soon.</p>
+          </section>
+          <section class="glazed butter">
+            <h3>What I'm Making Now</h3>
+            <p>I dabble in DIYs here and there, and my most recent hobby is sewing. I'm not any good yet, but I'm learning.</p>
+          </section>
+        </div>
+
+        <section class="glass">
+          <h3>Art I Love to Look At</h3>
+          <p class="glass-lede">Looking at art is a time when I can truly release and let go of the noise, to appreciate and understand this thing that somebody else has made for you to look at. I think it's so cool.</p>
+          <div class="panes">
+            <p class="pane p-dali">Salvador Dal&iacute; is one of my favorite artists. I've been to his museum in Florida, <b class="m-dali">The Dal&iacute;</b>, a number of times.</p>
+            <p class="pane p-imagine">I also love glass. One of my favorite museums is the <b class="m-imagine">Imagine Museum</b>, again in Florida, which is a glass museum.</p>
+            <p class="pane p-philly">The <b class="m-pma">Philadelphia Museum of Art</b> is a great museum, and I also love the <b class="m-barnes">Barnes Foundation</b>.</p>
+            <p class="pane p-denmark">I love going to museums, and I've been to some incredible ones from all over the world. Most recently, I was in Copenhagen, and we went to the palace as well as the <b class="m-smk">National Gallery of Denmark</b>.</p>
+          </div>
+        </section>
         <p class="game-foot"><button type="button">&larr; Back to home</button></p>
       </div>
     </div>

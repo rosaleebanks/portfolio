@@ -65,6 +65,12 @@ Each page has its own file: `index.html` (Home), `research.html` (Research and P
 
 The pop-up behind "avid gamer" on the Home sticky note is near the bottom of `index.html`, under "Secret game room". Change the words there. The look of each game title is in `css/gaming.css`. A direct link to the full page version is `index.html#gaming`.
 
+### Change the secret ceramics pop-up
+
+The pop-up behind "ceramics" on the Home sticky note is in `index.html`, under "Secret clay studio". Change the words there. A direct link to the full page version is `index.html#ceramics`.
+
+The pictures are the `ceramics` list in `data.js`. Each one shows an emoji until you add a photo. Upload your photo to `images/ceramics`, then put its address in `image` and a short description in `alt`.
+
 ### Add a research project
 
 In `research.html`, copy one whole `<div class="card">` ... `</div>` block, paste it where you want it, and change the label, title, and description.

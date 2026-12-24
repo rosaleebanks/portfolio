@@ -122,6 +122,18 @@ function buildCarousel() {
 
 /* ---------- Lists from data.js ---------- */
 function buildLists() {
+  const clayGallery = document.getElementById("clay-gallery");
+  if (clayGallery && SITE.ceramics) {
+    clayGallery.innerHTML = SITE.ceramics.map(a => `
+      <figure class="clay-piece">
+        ${a.image
+          ? `<img src="${a.image}" alt="${(a.alt || "").replace(/"/g, "&quot;")}" loading="lazy">`
+          : `<span class="clay-stand-in" aria-hidden="true">${a.emoji}</span>`}
+        ${a.caption ? `<figcaption>${fmt(a.caption)}</figcaption>` : ""}
+      </figure>`).join("");
+    document.getElementById("clay-soon").hidden = SITE.ceramics.every(a => a.image);
+  }
+
   const gallery = document.getElementById("gallery");
   if (gallery && SITE.photos && SITE.photos.length) {
     gallery.innerHTML = SITE.photos.map(ph =>
