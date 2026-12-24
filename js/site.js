@@ -120,19 +120,50 @@ function buildCarousel() {
   update();
 }
 
+/* ---------- Art: polaroids on the bulletin board, and one page per project ---------- */
+function polaroid(a) {
+  return `<a class="clay-piece" href="art.html?p=${a.id}"><img src="${a.cover}" alt="" loading="lazy"><span class="clay-name">${fmt(a.title)}</span></a>`;
+}
+function buildArt() {
+  const art = SITE.art || [];
+  /* The board has a few spots between the papers. Each takes the next few projects, and the last takes the rest. */
+  let next = 0;
+  document.querySelectorAll("[data-art]").forEach(spot => {
+    const count = spot.dataset.art === "rest" ? art.length : Number(spot.dataset.art);
+    spot.innerHTML = art.slice(next, next + count).map(polaroid).join("");
+    next += count;
+  });
+
+  const page = document.getElementById("art-project");
+  if (!page) return;
+  const at = art.findIndex(a => a.id === new URLSearchParams(location.search).get("p"));
+  if (at < 0) { location.replace("index.html#ceramics"); return; }
+  const a = art[at];
+  document.title = `${a.title} | Rosalee Banks`;
+  const print = (ph, i) => {
+    const alt = fmt(ph.alt).replace(/"/g, "&quot;");
+    return `<figure class="print" style="order:${i ? i + 1 : 0}">
+      ${ph.video
+        ? `<video controls muted loop playsinline preload="none" poster="${ph.image}" aria-label="${alt}"><source src="${ph.video}" type="video/mp4"></video>`
+        : `<img src="${ph.image}" alt="${alt}">`}
+      ${ph.caption ? `<figcaption>${fmt(ph.caption)}</figcaption>` : ""}
+    </figure>`;
+  };
+  const side = odd => a.photos.map((ph, i) => i % 2 === odd ? print(ph, i) : "").join("");
+  page.innerHTML = `
+    <p class="art-back"><a href="index.html#ceramics">&larr; Back to my art board</a></p>
+    <div class="art-title"><h1>${fmt(a.title)}</h1><p>${fmt(a.made)}</p></div>
+    <div class="art-columns${a.photos.length === 1 ? " solo" : ""}">
+      <div>${side(0)}</div>
+      <div><section class="statement" style="order:1">${a.story.map(t => `<p>${fmt(t)}</p>`).join("")}</section>${side(1)}</div>
+    </div>
+    <h2 class="art-more">More on the board</h2>
+    <div class="clay-gallery art-next">${[1, 2, 3, 4].map(n => polaroid(art[(at + n) % art.length])).join("")}</div>`;
+}
+
 /* ---------- Lists from data.js ---------- */
 function buildLists() {
-  const clayGallery = document.getElementById("clay-gallery");
-  if (clayGallery && SITE.ceramics) {
-    clayGallery.innerHTML = SITE.ceramics.map(a => `
-      <figure class="clay-piece">
-        ${a.image
-          ? `<img src="${a.image}" alt="${(a.alt || "").replace(/"/g, "&quot;")}" loading="lazy">`
-          : `<span class="clay-stand-in" aria-hidden="true">${a.emoji}</span>`}
-        ${a.caption ? `<figcaption>${fmt(a.caption)}</figcaption>` : ""}
-      </figure>`).join("");
-    document.getElementById("clay-soon").hidden = SITE.ceramics.every(a => a.image);
-  }
+  buildArt();
 
   const gallery = document.getElementById("gallery");
   if (gallery && SITE.photos && SITE.photos.length) {

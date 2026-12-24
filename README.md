@@ -69,7 +69,7 @@ The pop-up behind "avid gamer" on the Home sticky note is near the bottom of `in
 
 The pop-up behind "ceramics" on the Home sticky note is in `index.html`, under "Secret art board". Change the words there. A direct link to the full page version is `index.html#ceramics`.
 
-The pictures are the `ceramics` list in `data.js`. Each one shows an emoji until you add a photo. Upload your photo to `images/ceramics`, then put its address in `image` and a short description in `alt`.
+The art projects are the `art` list in `data.js`. Each one is a polaroid on the board and has its own page, made for you by `art.html`. To add a project, upload its photos to `images/ceramics`, copy a whole project from `{` to `},` in the list, and change the `id`, words, and photo names.
 
 ### Add a research project
 
